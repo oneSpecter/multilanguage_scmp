@@ -1,413 +1,319 @@
 # Provisioning
 
-Provisioning is one of the most important functionalities of Movincloud. Through these modules, it is possible to allocate runtime assets within the providers managed by Movincloud.
+Provisioning is one of the most important Movincloud features: through its modules, runtime resources can be allocated inside the providers managed by the platform.
 
-To use this functionality, relations must be defined within the Movincloud.
+For a resource to be provisionable, the Movincloud catalogue must hold a relation between the resource and the matching catalogue resource of the provider.
 
-This constraint was made available to bind certain characteristics to provisioning; for example, the VM size is not selectable during provisioning but is among the predefined characteristics by administrators within the catalog.
+To reach the feature, click the menu icon at the top left and select the “Provisioning” entry. As shown in the figure:
 
-![Access to "Provisioning"](assets/images/extract/media/image6.png)
+![Opening Provisioning](assets/images/extract/media/image6.png)
+
+The menu of the feature covers the “Dashboard”, the resource provisioning pages (“Virtual Machines”, “Data Stores”, “Kubernetes” and the entries grouped under “Networking” and “Security”), the “Edge” images, the “Services” and the “Blueprints”.
 
 ### Dashboard
 
-Accessing the functionality, the first available page is the Dashboard of provisionings carried out within the system.
+On entering the feature, the “Dashboard” opens, summarising the provisioning carried out in the system. The “Refresh” button at the top right reloads the charts and the table.
 
-The page presents a series of graphs, filters, and the list of provisionings performed.
+Four cards sit at the top: the first reports the total of the subscribed provisioning, the other three the totals of “Resources”, “Services” and “Blueprints”. Clicking one of these three cards switches the table at the bottom of the page to the matching category.
 
-The graphs allow visualizing the information present in the table, grouped by:
+The charts follow: a bar chart with the total of the provisioning broken down by type and three doughnut charts with the state of the provisioning of each category.
 
-- The total of all provisionings carried out, divided by type.
-- The status of provisionings carried out, divided by outcome and category of the provisioned asset.
+![Charts of the Provisioning page](assets/images/extract/media/image282.png)
 
-![Provisioning page graphs](assets/images/extract/media/image282.png)
+At the bottom of the page, the “Subscribed provisioning” section shows the results in a table. The tabs above the filter bar choose the category to display: “Resources”, “Services”, “Workflows” and “Blueprints”.
 
-At the bottom of the page, we can use the filters section to modify the results present in the table. The "Provisioning Type" filter is the main filter that allows selecting the type of asset to display, specifically:
+The two buttons at the right of the filter bar run the search and clear the filters, and the active filters are listed below the bar. The available filters depend on the selected tab:
 
-- Selecting "Resources" adds a filter that allows selecting the type of resource for which you want to display the provisioning status. By default, the system shows the list of provisioned VMs.
-- Selecting "Services" and "Custom services" has no additional filters, and the list is updated with only provisionings related to Services.
-- Selecting "Blueprint" adds a filter that allows changing the flow (i.e., the type of blueprint to display), and the table is modified to show only flows not yet completed. Above the table, there is a control that allows changing tabs, to switch from "in progress" flows to "Completed" flows.
+- on “Resources” the results are filtered by resource type and, for the types that provide them, with the subtype selection buttons;
+- on “Services” the “Hide blueprint-related records” checkbox is available, useful to leave out of the list the provisioning generated as subprocesses of a blueprint;
+- on “Workflows” the flow is chosen from the “Flow” dropdown.
 
-![Filter by asset type](assets/images/extract/media/image283.png)
+![Filters and tabs of the dashboard](assets/images/extract/media/image283.png)
 
-### Provisioning Table Specifications
+### Details of the Provisioning table
 
-#### "Resources", "Services", "Custom Services"
+#### “Resources” and “Services”
 
-The list has the following attributes when "Resources", "Services", "Custom Services" is selected as a filter:
+The table reports the general information of every provisioning carried out and its state, which can be “Started”, “Running”, “Completed”, “Failed”, “Canceled” or “Uninstalled”.
 
-- Uuid, Provisioning identifier;
-- Provisioning completion date;
-- Provisioning request date;
-- User who created the instance;
-- Status;
-- Output of provisioning systems;
-- Detailed provisioning Json;
-- Status information;
-- Resource type.
+![Provisioning table](assets/images/extract/media/image284.png)
 
-![“Resources” Table](assets/images/extract/media/image284.png)
+From the table it is possible to:
 
-When in this view, the following operations can be performed:
+- click the row of a failed provisioning to edit it and run it again;
+- click “Output Message” to read the response received from the Terraform module;
+- click “State” to display the graph and the list of the provisioned resources;
+- click “Output Files” to download the files returned by the processing;
+- delete the provisioning from the list, confirming the operation in the window that is offered.
 
-- By clicking on the row of a failed provisioning, it is possible to modify and re-execute it.
-- By clicking on the "Output Message" icon corresponding to a provisioning, it is possible to view the response received from the "Terraform" module.
-- By clicking the "Download" button, it is possible to download the files returned by the functionality.
-- By clicking the "State" button, it is possible to view the graph and the list of provisioned resources.
+“Output Message” and “State” open their content in a panel below the row.
 
-![Terraform message visualization](assets/images/extract/media/image285.png)
+![Log returned by Terraform](assets/images/extract/media/image285.png)
 
-![Resource graph visualization](assets/images/extract/media/image286.png)
+![Graph of the provisioned resources](assets/images/extract/media/image286.png)
 
-#### Auto uninstall of HELM services
+#### Uninstalling HELM services
 
-When we select "Custom services" as a filter type, we can notice a new "Uninstall" button displayed with a "Stop" icon.
+On the “Services” tab, the services installed with Helm and completed successfully offer the “Uninstall (only Helm scripts)” button, with the “Stop” icon.
 
-![Uninstall HELM service](assets/images/extract/media/20250605001.png)
+![Uninstall a HELM service](assets/images/extract/media/20250605001.png)
 
-Clicking the button will ask for confirmation of deletion. Upon confirmation, Movincloud will delete all HELM resources deployed in the indicated namespace.
+Clicking the button asks for a confirmation: on confirming, Movincloud removes all the Helm resources deployed in the given namespace and the provisioning moves to the “Uninstalled” state.
 
 ![Uninstall confirmation](assets/images/extract/media/20250605002.png)
 
-#### Blueprint
+#### “Blueprints”
 
-The list has the following attributes when "Blueprint" is selected as a filter:
+!!! info "Note"
+    The figures in this section have not been updated: as of this revision there is no environment from which to take new screenshots.
 
-- Blueprint Name
-- Creation Date
-- User who provisioned the blueprint
+On the “Blueprints” tab the results are split into two tabs: “To be completed” and “Completed/Failed”.
 
-Above the table, we can notice two tabs. By clicking on them, the table is filtered respectively for Blueprints to be completed and Completed Blueprints (in red in the image).
+![Table of the blueprint provisioning](assets/images/extract/media/image287.png)
 
-![“Provisioning blueprint” table tabs](assets/images/extract/media/image287.png)
+Clicking a row opens the detail of the blueprint provisioning.
 
-In this view, it is possible to click on a table row to view the blueprint details.
+If the blueprint is still to be completed, the management page described in the *Blueprint management page* paragraph opens, where the operations needed to complete it are carried out.
 
-When the selected blueprint is "to be completed," we will be redirected to the blueprint provisioning page where we can perform the necessary operations for completion.
+![Blueprint to be completed](assets/images/extract/media/image288.png)
 
-![“To be completed” flow visualization](assets/images/extract/media/image288.png)
+If the blueprint is completed, the same page opens, but the “Tasks” panel has nothing left to work on.
 
-If a completed blueprint is selected instead, we will be redirected to the blueprint provisioning details page where the prediction "flow" will not be displayed because it has already been completed.
+![Completed blueprint](assets/images/extract/media/image289.png)
 
-![“Completed” flow visualization](assets/images/extract/media/image289.png)
+#### “Workflows”
 
-### Creation of Provisionings
+On the “Workflows” tab the results are split into the “Workflows to be completed” and “Completed/Failed Workflows” tabs, and for every workflow the table reports the flow and the phase reached. The “Continue” button resumes a workflow ready for the next step; the “Launched Provisioning” column opens the list of the provisioning already run by the workflow, from which the Terraform log, the Terraform state and the output files are reached.
 
-#### Provisioning of "Physical Resources"
+### Creating a provisioning
 
-Using the tabs in the provisioning functionality, it is possible to view the lists of provisionable resources within the Movincloud, such as Virtual Machines, Storage, and Kubernetes.
+#### Provisioning resources
 
-To view elements within the result lists, it is necessary that a relation exists in the Movincloud catalog with the catalog resource of the provider to be provisioned.
+The “Virtual Machines”, “Data Stores”, “Kubernetes” entries and those grouped under “Networking” and “Security” show the list of the provisionable resources of that type, as they are defined in the Movincloud catalogue. If the list is empty, the catalogue does not hold a relation with a resource of the provider yet.
 
-The functionalities available for these elements are identical; only the parameters to be entered in the creation steps change.
+The operations are identical for all these entries: only the parameters to enter during the creation change.
 
-![Tabs for resource creation](assets/images/extract/media/image290.png)
+![List of the provisionable resources](assets/images/extract/media/image290.png)
 
-##### Virtual Machines
+To start the provisioning, click the row of the required resource: the wizard opens in three steps, “Subsystem”, “Config” and “Plan”. The headers of the three steps can be clicked and allow going back to a step already filled in.
 
-To start provisioning a resource, click on the corresponding row to view the page containing step 1 of provisioning creation. In this step, it is necessary to select, using the dropdown on the left, the "target" subsystem where the resources are to be provisioned. Once selected, an information mirror will be displayed on the right indicating the characteristics of the resource that will be provisioned. To continue, click the "Next" button at the bottom right to go to step 2 "Config" page.
+In the “Subsystem” step, select the target subsystem, where the resources will be provisioned, from the dropdown. Once selected, a card with the characteristics of the resource that will be provisioned appears at the right; if the subsystem is not supported or has problems, this is reported with a message and it is not possible to carry on. Click “Next” to move to the second step.
 
-![Selection of the “target” subsystem, provisioning step 1](assets/images/extract/media/image291.png)
+![Subsystem selection](assets/images/extract/media/image291.png)
 
-On the "Config" page of step 2, fill in all mandatory fields in all sections of the form. At the bottom left, click the "Reset" button to reset all fields on the page.
+In the “Config” step, fill in the form with the parameters of the resource. The “Reset” button clears all the fields, “Submit” validates the data and leads to the third step.
 
-Instead, on the right, click the "Submit" button to go to step 3 "Plan".
+When the form is split over several pages, the configuration steps appear at the top with the indication of the current page, and the “Back” and “Next” buttons allow moving between the pages: “Submit” appears on the last one.
 
-![](assets/images/extract/media/image292.png)
-![Filling in the resource prediction form fields](assets/images/extract/media/image293.png)
+![Filling in the provisioning form](assets/images/extract/media/image293.png)
 
-After clicking the "Submit" button, the user is redirected to the "Plan" page of step 3 where we can view the provisioning plan sent by Terraform, which indicates all the parameters of the resources that will be configured, and at the bottom, there is a list with a cost perspective.
+The “Plan” step shows the provisioning plan returned by Terraform, with all the parameters of the resources that will be configured, and the cost forecast below it.
 
-![Forecast screen](assets/images/extract/media/image294.png)
+!!! info "Note"
+    The figures that follow have not been updated: as of this revision there is no environment from which to take new screenshots.
 
-Still from the "Plan" page of step 3, at the bottom right, there are three buttons: "Back", "Reset", and "Apply". If you click the "Back" button, the user returns to the "Config" page of step 2 where parameters can be modified.
+![Provisioning plan and cost forecast](assets/images/extract/media/image294.png)
 
-If you click the "Reset" button, the user is redirected to the "Subscription" page of step 1 where it is necessary to select a subsystem, and then enter the parameters on the "Config" page of step 2.
+Three buttons sit at the bottom right: “Back” returns to the “Config” step to change the parameters, “Reset” goes back to the beginning of the wizard and “Apply” sends the provisioning request.
 
-Finally, if you click the "Apply" button, the forecast is saved, and the user is redirected to the "Dashboard" tab page where the user verifies the presence of the newly created forecast.
+After the “Apply” the user is taken back to the dashboard, where the progress of the provisioning just requested is followed. Once the operation is complete, the resource appears in the inventory after a few minutes.
 
-![List of provisionings performed](assets/images/extract/media/image295.png)
+![Dashboard with the new provisioning](assets/images/extract/media/image295.png)
 
-#### Provisioning of "Services"
+#### Provisioning services
 
-To access the services page, click on the tab that depicts a shelf located in the top menu. After doing this, you will find yourself on the "Service" page.
+The “Services” entry shows the services available in the catalogue as a list of cards. Every card reports the name, the categories, the description and the script type of the service, and the “Service version to deploy” dropdown allows choosing which published version to subscribe to. The filters at the top search by text, by category and by tag.
 
-![List of cards](assets/images/extract/media/image296.png)
+The “Service instances” button, at the top right, opens the read-only list of all the services already ordered, with their state.
 
-On the page, a list of components called "Card" is displayed. Each card refers to a specific type of service; in particular, the following information is displayed:
+![List of the available services](assets/images/extract/media/image296.png)
 
-- Service name;
-- Service icon;
-- Type of script used for service provisioning;
-- Service description;
-- "Subscribe" button to proceed with service creation.
+Click “Subscribe” on the card of the required service: the order page opens. At the top are the name of the service, the delivery type — “Terraform”, “Ansible”, “Bicep”, “Kubernetes manifests”, “Helm”, “GitOps”, “Azure Pipeline” or “Managed Service” — the engine that runs it and the expected steps.
 
-Depending on the type of service selected, the steps for provisioning change; these will be analyzed in detail below.
+The parameters to fill in and the presence of the preview depend on the type of the service: the paragraphs that follow describe one type at a time.
 
-##### "Standard" Services
+![Subscribing to a service](assets/images/extract/media/image297.png)
 
-Click the "Subscribe" button corresponding to a "standard" service. The user will be redirected to step 1 of the service creation page, and all instantiable versions of the service by Movincloud will be displayed. In particular, various blocks will be shown, each with a list of configurations:
+##### “Terraform” services
 
-- Name and version of the service that will be instantiated.
-- Name and version of the operating system that will be installed on the machine.
-- Belonging provider on which the service will be provisioned.
+In the “Configuration” step, select the subsystem on which to carry out the operation and fill in the form with the parameters of the service; if the service has no parameters, a note stating that no configuration is needed takes the place of the form.
 
-![Provisioning of a "standard" service](assets/images/extract/media/image297.png)
+Click “Preview” to move to the next step, where the plan returned by the provisioning module is summarised together with the service, the target and the configuration entered. Click “Apply” and confirm the start, or “Back” to correct the configuration.
 
-Select a software version and press the "Continue" button; the user is redirected to step 2 of service provisioning.
+The user is then taken back to the dashboard, where the new service appears in the “Running” state and then moves to “Completed” or “Failed” depending on the outcome.
 
-In step 2, it will be necessary to select a subsystem and fill out the form with the details of the chosen subsystem.
+![Dashboard with the subscribed services](assets/images/extract/media/image300.png)
 
-![Configuration of a "standard" service](assets/images/extract/media/image298.png)
+##### “Ansible” services
 
-After completing all the form fields, click "Submit".
+The path is the one of the Terraform services, preview included. In the “Configuration” step, instead of the subsystem, the machines on which to run the playbook must be given, each one with host name, user and password.
 
-A request will be sent to the Terraform service, which will validate the activation configuration of the indicated flow and return the result.
+##### “Bicep” services
 
-![Service configuration summary](assets/images/extract/media/image299.png)
+The path is the one of the Terraform services, preview included. In the “Configuration” step, besides the subsystem, the resource group and the location in which to deploy are mandatory.
 
-Click "Apply" to validate the flow and activate the service subscription.
+##### “Kubernetes manifests” services
 
-The dashboard page will open with the list of all subscribed services and their relative statuses. Specifically, the newly provisioned service will have a "Running" status in yellow, and subsequently, depending on the result, the status will also be updated to "Completed" in green or "Error" in red.
+In the “Configuration” step, instead of the form, the editor of the manifests held in the package is offered, from which the single files can be added, edited, uploaded and downloaded. These services have no preview: the button at the bottom of the page is “Start” and the order begins as soon as it is submitted.
 
-![Dashboard with the list of all subscribed services and their relative statuses](assets/images/extract/media/image300.png)
+##### “GitOps” services
 
-##### "Custom" Services
+In the “Configuration” step the target cluster and namespace must be given, besides the parameters of the service. These services have no preview either: they are started with “Start”.
 
-Click the "Subscribe" button corresponding to a "custom" service. The user will be redirected to step 1 of the service creation page where the subsystem can be selected, in which to perform the provisioning, from the dropdown in the center of the page.
+##### “Azure Pipeline” services
 
-![Provisioning of a “Custom” service](assets/images/extract/media/image301.png)
+Click the “Subscribe” button matching an “Azure Pipeline” service. In the “Configuration” step the branch of the pipeline to run must be selected; the parameters form is built on those required by the pipeline itself.
 
-By selecting the subsystem, the page updates to proceed to step 2 of service provisioning.
+Once the parameters are filled in, click “Start”: the pipeline starts straight away, with no preview, and the progress is followed from the dashboard.
 
-In this step 2, it will be necessary to fill out the form with the specific configuration parameters of the selected service.
+##### “Helm” services
 
-![Configuration of a "custom" service](assets/images/extract/media/image298.png)
-
-After completing all the form fields, click "Launch".
-
-A request will be sent to the Terraform service, which will validate the activation configuration of the indicated flow and return the result.
-
-![Service configuration summary](assets/images/extract/media/image299.png)
-
-Click "Apply" to validate the flow and start the automatic configuration operations.
-
-The dashboard page will open with the list of all subscribed services and their relative statuses.
-
-Specifically, the newly provisioned service will have a "Running" status in yellow, and subsequently, depending on the result, the status will also be updated to "Completed" in green or "Error" in red.
-
-![Dashboard with the list of all subscribed services and their relative statuses](assets/images/extract/media/image300.png)
-
-##### "Azure Pipeline" Services
-
-Click the "Subscribe" button corresponding to an "Azure Pipeline" service. The user will be redirected to step 1 of the service creation page. From the dropdown in the center of the page, select the "Branch" of the pipeline to execute.
-
-![Provisioning of an "Azure pipeline" service](assets/images/extract/media/image302.png)
-
-By selecting the branch, the page updates to proceed to step 2 of service creation.
-
-In this step 2, it will be necessary to fill out the form with the configuration parameters retrieved directly from the Pipeline that will be executed.
-
-![Configuration of an "Azure pipeline" service](assets/images/extract/media/image303.png)
-
-After completing all the form fields, click "Launch" to send the pipeline start request. The dashboard page will open with the list of all subscribed services and their relative statuses.
-
-Specifically, the newly provisioned service will have a "Running" status in yellow, and subsequently, depending on the result, the status will also be updated to "Completed" in green or "Error" in red.
-
-![Dashboard with the list of all subscribed services and their relative statuses](assets/images/extract/media/image300.png)
-
-##### "PaaS" and "AI Services"
-
-Click the "Subscribe" button corresponding to a "PaaS" service. The user will be redirected to step 1 of the service creation page where it will be necessary to fill out the form with the specific configuration parameters of the selected service.
-
-![Configuration of a "PaaS" service](assets/images/extract/media/image304.png)
-
-After completing all the form fields, click "Launch".
-
-The dashboard page will open with the list of all subscribed services and their relative statuses.
-
-Specifically, the newly provisioned service will have a "Running" status in yellow, and subsequently, depending on the result, the status will also be updated to "Completed" in green or "Error" in red.
-
-![Dashboard with the list of all subscribed services and their relative statuses](assets/images/extract/media/image300.png)
-
-##### "HELM" Services
-
-Click the "Subscribe" button corresponding to a "HELM" service. The user will be redirected to step 1 of the service creation page where it will be necessary to select the cluster on which to perform the provisioning.
+The Helm services have an order page of their own. In the first step, select the target cluster and fill in “Release name” and “Namespace”, both mandatory.
 
 ![Cluster selection](assets/images/extract/media/image305.png)
 
-Fill out the form with the specific configuration parameters of the selected service. Also, add the "values.yaml" file at the bottom, which contains all the configuration parameters necessary for the service.
+On the same page are the editor of the “Values” and the “Guided parameters” form, when the catalogue defines one.
 
-![Configuration of "HELM" parameters](assets/images/extract/media/image306.png)
+![Configuring a Helm service](assets/images/extract/media/image306.png)
 
-After completing all the form fields, click "Launch".
+Click “Next” to open the “Preview”, which summarises the release, the namespace and the parameters and reports whether the values have been changed compared with those of the catalogue. Click “Start” and confirm to begin the installation; “Back” goes back to the configuration.
 
-The dashboard page will open with the list of all subscribed services and their relative statuses.
+![Dashboard with the subscribed services](assets/images/extract/media/image300.png)
 
-Specifically, the newly provisioned service will have a "Running" status in yellow, and subsequently, depending on the result, the status will also be updated to "Completed" in green or "Error" in red.
+##### “Helm” services with immediate installation
 
-![Dashboard with the list of all subscribed services and their relative statuses](assets/images/extract/media/image300.png)
+When a Helm service is immutable, already has the cluster given in the catalogue and provides no parameters, nothing is left to choose: clicking “Subscribe” opens a window that starts the installation without opening the order page.
+Once “subscribe” is selected, the system starts the provisioning automatically and takes the user back to the dashboard page to monitor the results.
 
-##### "Immutable" HELM Services
+##### “Managed Service”
 
-If the "immutable" flag was selected for the HELM service during creation, the user is not given the option to view and modify the service information, thus allowing for a "one-Click" installation.
-Once "subscribe" is selected, the system automatically begins provisioning and returns the user to the dashboard page to monitor the results.
+The Managed Services have a wizard of their own, with the “Plan”, “Instance name”, “Environment” and “Review” steps. In the first one the plan is chosen among those published; when the service has only one, a note states that the configuration is managed by the platform. The “Instance name” step collects the name to assign to the instance and the parameters expected by the plan, while the “Environment” step asks where to run the service and does not appear when the service already has a valid default environment.
 
-![Dashboard with the list of all subscribed services and their relative statuses](assets/images/extract/media/image300.png)
+From the “Review”, on confirming the order, the service is created straight away and its progress is followed in the inventory.
 
-#### Provisioning of "Edge" device images
+![Order summary](assets/images/extract/media/image304.png)
 
-To access the "Edge" provisioning page, click on the tab of the same name in the top menu.
+#### Provisioning “Edge” images
 
-After doing this, we will be taken to the "Edge" page of the provisioning module.
+The “Edge” entry shows the images that can be applied to the edge devices.
 
-![Access to Edge provisioning](assets/images/extract/media/image307.png)
+![Opening the Edge page](assets/images/extract/media/image307.png)
 
-At first glance, the page may appear empty, but by selecting a configured EDGE subsystem from the "Subsystem" filter, all available images in the subsystem will be displayed below.
+The page is empty when it opens: selecting an edge subsystem from the “Subsystem” filter brings up all the images available inside it.
 
-![Images available in the system](assets/images/extract/media/image308.png)
+![Images available in the subsystem](assets/images/extract/media/image308.png)
 
-By selecting one of the available images, a section will open on the right that allows selecting a compatible inventory machine from the list.
+Selecting an image opens, at the right, a section that allows selecting a compatible inventoried machine from the list.
 
-After selecting a machine, we can confirm the operation using the "Apply" button.
+Once a machine is selected, click “Apply” and confirm the operation: the user is taken back to the dashboard, where the outcome can be checked.
 
-We will be returned to the "dashboard" section of the "Provisioning" module where we can view the outcome of the operations.
+!!! info "Note"
+    The figures that follow have not been updated: as of this revision there is no environment from which to take new screenshots.
 
-![Confirmation of "Edge" provisioning](assets/images/extract/media/image309.png)
+![Edge deploy confirmation](assets/images/extract/media/image309.png)
 
-#### Creation of a "Blueprint" provisioning request
+#### Provisioning “Blueprints”
 
-To access the services page, click on the "blueprint" tab in the top menu. After doing this, you will find yourself on the "Blueprints" page.
+The “Blueprints” entry shows the available blueprints as a list of cards, with name, description and state. The “Subscribe” button is available only on the blueprints in the “Ready to be deployed” state: on those in draft, under validation or failed, provisioning is not allowed.
 
-On the page, a list of components called "Card" is displayed. Each card refers to a specific type of service; in particular, the following information is displayed:
+![List of the blueprints](assets/images/extract/media/image296.png)
 
-- Service name.
-- Service icon.
-- Type of script used for service provisioning.
-- Service description.
-- "Subscribe" button to proceed with service creation.
+##### Requesting the execution of a blueprint
 
-Depending on the blueprint selected, the parameters for provisioning change, while the functionalities remain unchanged.
+Clicking “Subscribe” opens the wizard with the “Select a subsystem”, “Fill out your parameters” and “Start provisioning” steps. If the blueprint already has a valid default subsystem, this is applied automatically and the first step does not appear.
 
-![List of blueprints](assets/images/extract/media/image296.png)
+![Subsystem selection](assets/images/extract/media/image310.png)
 
-##### "Blueprint" execution request
+In the “Fill out your parameters” step, the parameters of the blueprint are split between mandatory and optional; the fields marked with the asterisk must be filled in to carry on.
 
-Click the "Subscribe" button corresponding to a "Blueprint". The user will be redirected to step 1 of the creation page. In this step, it is necessary to select the subsystem in which provisioning is to be performed from the dropdown.
+![Entering the parameters](assets/images/extract/media/image311.png)
 
-![Step 1 of Blueprint creation](assets/images/extract/media/image310.png)
+In the “Start provisioning” step the outcome of the start is shown and, after a few seconds, the user is redirected to the dashboard filtered on the blueprint provisioning to be completed.
 
-By selecting a subsystem, the page will move to step 2 of creation where it will be necessary to fill out the form with the specific configuration parameters of the selected blueprint.
+![Request sent successfully](assets/images/extract/media/image312.png)
 
-![Step 2 of "Blueprint" creation](assets/images/extract/media/image311.png)
+##### Blueprint management page
 
-Once the parameters have been entered, you can click the "Start" button at the bottom right to initiate provisioning. After a few seconds, you will be redirected to the "Dashboard" page, filtered for "Blueprints to be completed".
+To work on a blueprint, select it among the “To be completed” of the dashboard: the management page opens, split into the panels
 
-![Blueprint Request sent successfully](assets/images/extract/media/image312.png)
+- “Process Diagram”, which represents the steps of the blueprint graphically and marks the one being run;
+- “Variables”, with the parameters entered manually or computed during the execution;
+- “Tasks”, from which the steps that require a manual action are handled;
+- “Subprocesses”, with the state of the automatic operations already run.
 
-##### "To be completed" blueprint management page
+The “Abort execution” button stops the blueprint, after a confirmation, and can be used only when no subprocess is still running.
 
-To work on the blueprint, it is necessary to select a "to be completed" blueprint from the dashboard. Clicking on the corresponding row will display its management page.
-
-This page is divided into sections, specifically:
-
-- "Process Diagram": This section displays an image that graphically represents all the steps to be executed in the blueprint. Additionally, the step currently in execution is indicated in red.
-- "Variables": In this section, we can view all parameters entered manually or automatically during the blueprint execution.
-- "Task": In this section, it is possible to manage the blueprint steps that require manual intervention using the available controls.
-- "Subprocess": In this section, we can view the status of all automatic operations performed during the blueprint execution.
-
-![Provisioning plan flow](assets/images/extract/media/image313.png)
-
-The execution, and therefore the corresponding change, between the Blueprint steps can be carried out in two ways: automatically or manually, exactly as described within the Blueprint itself.
+![Blueprint management page](assets/images/extract/media/image313.png)
 
 ###### Automatic steps
 
-The system automatically manages the creation, configuration of resources, and deployment of applications. The status and result of these steps are visible in the "Subprocess" section below.
+Of the automatic steps the system handles the creation and configuration of the resources and the deploy of the applications. Their state and their outcome are visible in the “Subprocesses” panel, where the buttons at the right of every row allow consulting the output message and downloading its content.
 
-For each row in the table, by clicking the buttons on the right, it is possible to verify the generated output message and download its content.
-
-![Blueprint subprocesses section](assets/images/extract/media/image314.png)
+![Subprocesses panel](assets/images/extract/media/image314.png)
 
 ###### Manual steps
 
-Manual tasks, when present and required in the blueprint, will appear in the relevant section. To work on it, it is first necessary to click the "Assign" button (red in the figure) to take charge of the task.
+!!! info "Note"
+    The figures in this section have not been updated: as of this revision there is no environment from which to take new screenshots.
 
-![Task assignment to the user](assets/images/extract/media/image315.png)
+The steps that require an action appear in the “Tasks” panel. To work on them they must first be taken over with “Claim”.
 
-A confirmation modal for assignment will be displayed. By clicking "Yes", the task will be taken over by the user and cannot be worked on by a different user.
+![Claiming a task](assets/images/extract/media/image315.png)
 
-![Assignment confirmation](assets/images/extract/media/image316.png)
+The “Confirm claim” window opens: clicking “Yes” assigns the task to the user and it can no longer be worked on by others.
 
-A confirmation message will appear at the bottom, and we can note that the "Task" section has been updated. On the left, below the task name, the relevant assignee is indicated, and on the right, there are 2 buttons:
+![Claim confirmation](assets/images/extract/media/image316.png)
 
-- "Remove assignment" (red in the figure).
-- "Complete manual task" (yellow in the figure).
+Once claimed, the assignee is shown below the name of the task and two buttons are available: “Unclaim”, which puts the task back among the available ones, and “Complete”, which opens the form of the manual action.
 
 ![Task management buttons](assets/images/extract/media/image317.png)
 
-Clicking "Remove assignment" will open a confirmation modal. Clicking "Yes" will make the task available to other users who can take charge of it.
+Clicking “Unclaim” asks for a confirmation in the “Confirm unclaim” window: on confirming with “Yes”, the task becomes available again and another user can claim it.
 
-![Task release](assets/images/extract/media/image318.png)
+![Releasing the task](assets/images/extract/media/image318.png)
 
-Clicking the "Complete task" button will open a modal containing one or more customizable fields. The fields can be of different types.
+The form opens with the “Manual intervention required” message and holds one or more fields defined in the blueprint: numeric, text, boolean or date fields. Once the fields are filled in, click “Complete” to confirm.
 
-We can enter numeric, boolean, and text fields. Once entered, it is possible to confirm by clicking the "Continue" button at the bottom right.
+![Numeric fields in the form of a task](assets/images/extract/media/image319.png)
 
-![Numeric fields of blueprints](assets/images/extract/media/image319.png)
+![Text fields in the form of a task](assets/images/extract/media/image320.png)
 
-![Text fields in Blueprints](assets/images/extract/media/image320.png)
+In the date fields the day and the time are chosen from the calendar.
 
-Once pressed, we can see that the BPMN graph on the page has been updated and that the next step of the blueprint is active and has a red outline.
+![Date field in a task](assets/images/extract/media/image322.png)
 
-![Next step](assets/images/extract/media/image321.png)
+Once the task is complete, the process diagram is updated and the next step of the blueprint becomes active.
 
-All manual tasks present in the blueprint will follow the procedure described previously; therefore, regardless of the type of data to be entered, it is always necessary to assign the task to oneself.
+![Next step active](assets/images/extract/media/image321.png)
 
-It is possible to insert a temporal field within the manual steps of blueprints, using a calendar it will be possible to manually select the correct day and time.
+The procedure is the same for all the manual tasks: whatever the type of data to enter, the task must always be claimed first.
 
-![Date field in tasks](assets/images/extract/media/image322.png)
-
-The last type of step that we can find within the blueprints is the "Multi-choice" field. This field allows managing the blueprint's flow.
+Among the fields of the manual tasks there may be a multiple-choice field, which determines the path of the flow.
 
 ![Multi-choice field](assets/images/extract/media/image323.png)
 
-This field is of "Selection" type, so it will not be possible to enter a custom value, but selectable options will be proposed. Specifically, we can find three choices:
+It is a selection-only field: a free value cannot be entered, a choice is made among the available options. Which ones they are, and which path they trigger, is set by the blueprint; in the one in the figure, for example, there are three: “Repeat” runs the previous steps again, “Insert date” moves to the next step and “End” closes the execution with no further operation.
 
-- "Repeat": allows re-executing the previous steps as described in the blueprint (path in pink in the figure).
-- "End": allows concluding the blueprint execution without performing further operations (path in yellow in the figure).
-- "Insert date": allows moving to a subsequent step of the blueprint (path in green in the figure).
+![Values of the Multi-choice field](assets/images/extract/media/image324.png)
 
-![Multi-choice field values](assets/images/extract/media/image324.png)
+![Paths of the flow depending on the choice](assets/images/extract/media/image325.png)
 
-![Possible state changes for Multi-choice](assets/images/extract/media/image325.png)
+Once all the steps are complete, the process diagram shows the finished flow and in the “Tasks” panel it is no longer possible to claim operations; in the “Subprocesses” panel the outcome of all the automatic steps remains available.
 
-Once all blueprint steps are completed, the graph will be automatically removed from the page, and in the step section, it will no longer be possible to take charge of an operation. Furthermore, in the "sub-processes" section, we will be able to view the result of all automated steps in the blueprint.
+![Completed blueprint](assets/images/extract/media/image326.png)
 
-![Blueprint completion](assets/images/extract/media/image326.png)
+### Editing a provisioning carried out
 
-#### Modification of a performed provisioning
+A provisioning that has been carried out and turns out failed can be corrected and run again. Editing is available only for the provisioning of the “Resources” type.
 
-For a provisioning that has been carried out and has failed, it is possible to modify it.
+To start it, click the row of the failed provisioning in the table of the dashboard.
 
-Provisioning modification is only available for resource types.
+![Starting the edit of a provisioning](assets/images/extract/media/image327.png)
 
-To start modifying a provisioning, click on a failed forecast.
-
-![Start modification of a Provisioning](assets/images/extract/media/image327.png)
-
-After doing so, you will find yourself on the "Config" page of step 2 where you can modify the previously entered parameters.
+The “Configuration” step of the wizard opens, with the parameters entered previously already filled in; the “Subsystem” step cannot be changed.
 
 ![Configuration parameters](assets/images/extract/media/image328.png)
 
-![Modification of parameters](assets/images/extract/media/image329.png)
+Once the parameters are corrected, click “Submit” to move to the “Plan” step and then “Apply” to send the new request: the user is taken back to the dashboard, where the outcome of the new execution is checked.
 
-After modifying the necessary parameters, at the bottom right, click the "Submit" button.
-
-By doing so, you will find yourself on the "Plan" page of step 3, where the forecast is present, and below, the quote table.
-
-At the bottom right, click the "Apply" button. After clicking the "Apply" button, you will find yourself on the "Dashboard" tab page.
-
-Subsequently, from the "Dashboard" page, the user notes that the modification was successful.
-
-It is also possible to modify a failed provisioning for other elements managed by Movincloud.
-
-![Provisioning summary and quote table](assets/images/extract/media/image330.png)
+![Provisioning summary and cost table](assets/images/extract/media/image330.png)
