@@ -49,7 +49,7 @@ Oltre alle quantità di operazioni e il loro esito , scorrendo in basso è possi
 
 ##### Visualizzazione, modifica ed eliminazione di un sottosistema
 
-Per visualizzare i dati di un Cloud Provider, all’interno della lista, cliccare sul kebab menu in corrispondenza del Cloud Provider di interesse e cliccare su “Show” .
+Per visualizzare i dati di un Cloud Provider, all’interno della lista, cliccare sul menu “tre punti” in corrispondenza del Cloud Provider di interesse e cliccare su “Visualizza” .
 
 ![Accesso al Cloud Provider in modalità visualizzazione](assets/images/extract/media/image43.png)
 
