@@ -1,374 +1,390 @@
 # Cost and Usages
 
-Movincloud collects, through the APIs made available by the providers, the cost details of inventory assets.
+Through the APIs made available by the providers, Movincloud collects the cost details of the inventory assets.
 
-In the event that providers do not expose cost data, this data can be editorially entered into the catalog so that it can then be counted within this functionality.
+Should a provider not expose any cost data, costs can be entered editorially in the catalog, so that they can then be counted within this feature.
 
-Costs are collected with a breakdown by daily cost and by resource. Subsequently, as with the metrics section, the data is normalized and aggregated to allow for a uniform dashboard visualization.
+Costs are collected broken down by daily cost and by resource. They are then normalised and aggregated, as happens for the metrics, to allow a uniform view on the dashboard.
 
-!!! danger "Attention"
-    As also indicated on the cost dashboards, data related to the last 48 hours has not yet been confirmed by the respective providers. We can use this table as a reference, but for details, it is necessary to check the specific provider's documentation.
+!!! danger "Warning"
+    As also stated on the cost dashboards, the data of the last 48 hours has not yet been confirmed by the relevant providers. The table below can be used as a reference, but for the details it is necessary to check the documentation of the specific provider.
 
 For example:
 
-| **Cloud Provider** | **Tool/Method** | **Update Times** | **Notes** |
+| **Cloud Provider** | **Tool/Method** | **Update times** | **Notes** |
 |----|----|----|----|
-| Azure | Cost using export file | 6/7 days | in the first 6 days of the following month, the costs of the previous month are consolidated |
-| Azure | Cost Management | 8-24 hours | Consolidated data updated within 24/48 hours; greater delay compared to others. |
-| Google Cloud | Billing Dashboard | A few hours, maximum 24 hours | Near real-time updates; consolidation up to 24 hours. |
-| Google Cloud | BigQuery Export | Every hour | Minimum delay for advanced analysis via BigQuery. |
-| Oracle Cloud | Cost Analysis | 4-6 hours, maximum 24 hours | some services may have greater delays. |
+| Azure | Cost using export file | 6/7 days | in the first 6 days of the following month the costs of the previous month are consolidated |
+| Azure | Cost Management | 8-24 hours | Consolidated data updated within 24/48 hours; longer delay than others. |
+| Google Cloud | Billing Dashboard | A few hours, 24 hours at most | Almost real-time updates; consolidation up to 24 hours. |
+| Google Cloud | BigQuery Export | Every hour | Minimal delay for advanced analysis through BigQuery. |
+| Oracle Cloud | Cost Analysis | 4-6 hours, 24 hours at most | some services may have longer delays. |
 | AWS | Cost Explorer | 8-24 hours | Aggregated data updated within 12-24 hours. |
-| AWS | Cost and Usage Reports (CUR) | 8-24 hours | Detailed reports with similar delay. |
-| AWS | CloudWatch Metrics (Billing) | Every 6 hours | Near real-time monitoring. |
-| AWS | Budget Alerts | 3-5 hours | Rapid notifications when budget thresholds are exceeded. |
+| AWS | Cost and Usage Reports (CUR) | 8-24 hours | Detailed reports with a similar delay. |
+| AWS | CloudWatch Metrics (Billing) | Every 6 hours | almost real-time monitoring. |
+| AWS | Budget Alerts | 3-5 hours | Fast notifications when the budget thresholds are exceeded. |
 
-### Cost Dashboard
+The Costs section is opened from the side menu, as shown in the figure, and is organised into the following entries:
 
-To access the cost section, use the menu as shown in the figure.
+- **Dashboard** – the general cost dashboard.
+- **Dashboard Customer** – the dashboard with the recalculated Movincloud costs only.
+- The dashboards per resource type: **Virtual Machines**, **Data Stores**, **Clusters**, the **Networking** group and the **Security** group.
+- **Usages** – the consumption dashboard.
+- **Cost Management** – cost centers and budgets.
+- **Reports** – the cost reporting.
 
-![Access to Costs](assets/images/extract/media/image238.png)
+![Opening Costs](assets/images/extract/media/image238.png)
 
-At this point, the user will find themselves within the "Dashboard" tab page of costs.
-On this screen, we can note in order:
+### Cost dashboard
 
-- The "Cost trend" value, which indicates the total costs for the selected period.
-- The "Cost difference" value, which indicates the markup applied in the selected period.
-- A "Cloud provider Spend" bar chart, which indicates the cost billed to the client for each provider in the selected period.
-- An "Effective Spend" bar chart, which indicates the effective cost of resources on the provider.
+The general dashboard shows the spending trend over the selected period: the total costs, the markup applied and the breakdown per provider, with, further down, the resource aggregation charts, for example per region or per service type. As shown in the figure:
 
- At the bottom, there will be several resource aggregation charts, for example, by Region or Service Type, as indicated by the respective cloud providers, and as we will analyze later, it will be possible to customize the available charts and sections.
+![Cost dashboard](assets/images/extract/media/image239.png)
 
-![Cost Dashboard](assets/images/extract/media/image239.png)
+The cost and usage dashboards are Grafana dashboards integrated into the platform: the charts, their titles and their order are the ones configured on the dashboard and can be customised, as described in “Customising the cost and Usage dashboards”.
 
-In the cost functionality, it is possible to filter by resource type using the tab bar at the top, while for a general view, the dashboard can be used.
+To analyse a single resource type the dedicated menu entries are used (Virtual Machines, Data Stores, Clusters, Networking, Security), which open the same dashboard filtered on that type. As shown in the figure:
 
-![Filter by resource type](assets/images/extract/media/image240.png)
+![Filtering per resource type](assets/images/extract/media/image240.png)
 
-#### Cost Section Filters
+#### Filters of the Costs section
 
-Within the page, a series of filters are available that can be selected simultaneously to filter the dashboard results.
+Within the page a set of filters is available, which can also be selected at the same time to filter the results of the dashboard.
 
-The main filter is the display period, which can be found in the upper right. Clicking on it will open a selection window (in yellow in the figure) where it will be possible to either enter a custom time range, using the "From" and "To" fields on the left, or select a "smart" time range by clicking directly on the desired choice in the scrollable section on the right.
+The main filter is the display period, which is at the top right. Clicking on it opens a selection window where it is possible either to enter a custom time range, using the “From” and “To” fields on the left, or to select a predefined time range from the list.
 
 ![Cost time filter](assets/images/extract/media/image241.png)
 
-A series of filters are available in the upper left of the page, allowing you to filter the retrieved resources. Specifically, you can filter by:
+At the top left of the page the retrieved resources can be filtered by:
 
-- Tag
-- Provider type
-- Subsystem name.
+- **Tags**
+- **Provider**
+- **CMP Account**
 
- These filters allow multiple values to be selected and can be combined to achieve the desired granularity
+Every filter allows multiple values to be selected and the filters can be combined with each other to reach the desired granularity. As shown in the figure:
 
-![Cost functionality filters](assets/images/extract/media/image242.png)
+![Filters of the costs feature](assets/images/extract/media/image242.png)
 
 #### Overview of the data shown
 
-##### "General" Section
+The charts of the dashboard are grouped into the sections described below.
 
-In the first section, summary charts representing provider and Movincloud costs are shown to the user based on the applied filters.
+##### “General” section
+
+This section shows summary charts representing the provider and Movincloud costs, based on the filters applied.
 
 In detail:
 
-- **Provider Cost Difference:** chart containing the cost difference between the sum of the original provider costs and the sum of the costs agreed upon with the provider.  
-  *Useful for identifying savings obtained through negotiation or resale compared to list prices.*
+- **Provider Total Cost:** chart containing the total sum of the original provider costs.  
 
-- **Customer Cost Difference:** chart containing the cost difference between the sum of Movincloud costs charged to the customer and the sum of the original provider costs.  
-  *Used to monitor profit margins and the competitiveness of prices offered to the customer.*
+- **Customer Cost Difference:** chart containing the cost difference between the sum of the Movincloud costs charged to the customer and the sum of the original provider costs.  
+  *It is used to monitor the profit margins and the competitiveness of the prices offered to the customer.*
 
-- **Customer Cost Trend:** chart containing the total Movincloud costs charged to the customer, with the respective profit/loss percentage.  
-  *Allows observing economic trends over time and detecting cost peaks or anomalies.*
+- **Customer Cost Trend:** chart containing the total of the Movincloud costs charged to the customer, with the related profit/loss percentage.  
+  *It allows the economic trend over time to be observed and peaks or anomalies in the costs to be detected.*
 
-- **Provider Spend:** chart containing the sum of original costs for each provider.  
-  *Allows identifying which providers the spending is concentrated on and the level of dependency.*
+- **Provider Spend:** chart containing the sum of the original costs for each provider.  
+  *It makes it possible to identify which providers the spending is concentrated on and the level of dependency.*
 
-- **Provider Agreement Spend:** chart containing the sum of agreed costs for each provider.  
-  *Useful for comparing the effectiveness of commercial agreements with each provider.*
-
-- **Effective Spend:** chart containing the sum of Movincloud costs charged to the customer for each provider.  
-  *Helps evaluate the profitability obtained from each provider.*
+- **Effective Spend:** chart containing the sum of the Movincloud costs charged to the customer for each provider.  
+  *It helps to assess the profitability obtained on every provider.*
 
 ![General](assets/images/extract/media/image243.png)
 
-##### **"Accounts" Section**
+##### **“Organizational Entities” section**
 
-In the second section, charts focused on the costs generated by each subordinate account of each provider are shown to the user.
+This section shows charts focused on the costs generated by each organizational entity and by each project.
 
-In detail:
-
-- **Sub-Account Provider Cost %:** Percentage of the total provider cost, for each account.  
-  *Used to identify the most expensive accounts and analyze the distributed economic load.*
-
-- **Sub-Account Provider Agreement Cost %:** Percentage of the total agreed provider cost, for each subordinate account.  
-  *Useful for checking which accounts benefit from more significant discounts.*
-
-- **Sub-Account Effective Cost %:** Percentage of the total Movincloud cost charged to the customer, for each subordinate account.  
-  *Allows seeing which accounts generate more revenue.*
-
-![Accounts](assets/images/extract/media/image244.png)
-
-##### **"Services" Section**
-
-In the third section, charts focused on the costs generated by each cloud service of each provider are shown to the user.
+Organizational entities are the groupings that the tenant administrator defines in Movincloud to aggregate the spending as preferred, also across several CSPs: the aggregation stops at subsystem level and does not go into their internal detail.
 
 In detail:
 
-- **Service Provider Cost %:** Percentage of the total provider cost, for each service.  
-  *Allows understanding which services (e.g., compute, storage, network) have the most impact on costs.*
+- **Org Entity Provider Cost %:** Percentage of the total provider cost, for every organizational entity.  
+  *It makes it possible to see how the spending towards the providers is distributed across the organization.*
 
-- **Service Provider Agreement Cost %:** Percentage of the total agreed provider cost, for each service.  
-  *Useful for analyzing the effectiveness of negotiations on various services.*
+- **Org Entity Client Cost %:** Percentage of the total cost charged to the customer, for every organizational entity.  
+  *It shows which organizational entities generate the most revenue.*
 
-- **Service Effective Cost %:** Percentage of the total Movincloud cost charged to the customer, for each service.  
-  *Provides a clear view of the main revenue sources per service.*
+- **Org Project Provider Cost %:** Percentage of the total provider cost, for every project.  
+  *Useful to understand which projects weigh the most on the spending towards the providers.*
 
-![Services](assets/images/extract/media/image245.png)
+- **Org Project Client Cost %:** Percentage of the total cost charged to the customer, for every project.  
+  *It makes it possible to compare the projects from the point of view of the revenue generated.*
 
-##### **"SKUs" Section**
+!!! info "Note"
+    The figures in this section have not been updated: as of this revision there is no environment from which to take new screenshots.
 
-In the fourth section, charts focused on the costs generated by each SKU of each provider are shown to the user.
+##### **“Account and services” section**
 
-In detail:
+The two charts show how spending is split across the providers' sub-accounts (**Sub Account Cost %**) and across cloud services (**Service Cost %**); the legend reports the cost in currency for each entry. They are used to identify the accounts and services that weigh most on spending. As shown in the figure:
 
-- **Sku Provider Cost %:** Percentage of the total provider cost, for each SKU.  
-  *Allows detailed cost analysis at the billing unit level.*
+![Account and services](assets/images/extract/media/image244.png)
 
-- **Sku Provider Agreement Cost %:** Percentage of the total agreed provider cost, for each SKU.  
-  *Useful for evaluating whether individual SKUs also benefit from discounts and optimizations.*
+##### **“SKUs” section**
 
-- **Sku Effective Cost %:** Percentage of the total Movincloud cost charged to the customer, for each SKU.  
-  *Helps highlight any imbalances in margins at the SKU level.*
+This section shows the **Sku Costs** table, with the costs generated by each SKU.
+
+For every SKU it reports the service category (Service Category), the price model (Price Model), the SKU name (Sku Name), the provider cost (Provider Cost).
+
+*It allows a detailed analysis of the costs at billing-unit level and highlights any imbalance in the margins.*
 
 ![Skus](assets/images/extract/media/image246.png)
 
-##### **"Resources" Section**
+##### **“Resources” section**
 
-In the fifth section, charts focused on the costs generated by each resource of each provider are shown to the user.
+This section shows the **Resource Effective Cost %** table, with the costs generated by each resource.
 
-In detail:
+For every resource it reports the name (Resource Name), the provider cost (Provider Cost).
 
-- **Resource Provider Cost %:** Percentage of the total provider cost, for each resource.  
-  *Allows the identification of particularly expensive or underutilized resources.*
-
-- **Resource Provider Agreement Cost %:** Percentage of the total agreed provider cost, for each resource.  
-  *Allows seeing if discounts are distributed equally among resources.*
-
-- **Resource Effective Cost %:** Percentage of the total Movincloud cost charged to the customer, for each resource.  
-  *Provides visibility into the profitability of individual resources.*
+*It makes it possible to spot particularly expensive or underused resources and gives visibility on the profitability of the single resources.*
 
 ![Resources](assets/images/extract/media/image247.png)
 
-##### **"Types" Section**
+##### **“Types and regions” section**
 
-In the sixth section, charts focused on the costs generated by each inventory resource type of each provider are shown to the user.
+The three charts show how spending is split by inventory resource type (**Resource Type Cost %**), by region (**Regional Cost %**) and by billing department (**Department Cost %**); the legend reports the cost in currency for each entry.
 
-In detail:
+Departments are the technical areas the CSP splits the spending of a subscription or tenancy into (for example billing, computing, insights, analytics), so the list is bound to what the provider returns. It is a more granular view than the one per organizational entity, because it goes inside the subsystem of the CSP. As shown in the figure:
 
-- **Resource Type Provider Cost %:** Percentage of the total provider cost, for each resource type.  
-  *Offers an aggregated view useful for cost planning.*
+![Types and regions](assets/images/extract/media/image248.png)
 
-- **Resource Type Provider Agreement Cost %:** Percentage of the total agreed provider cost, for each resource type.  
-  *Helps understand which types are most optimized through agreements.*
+##### **“History” section**
 
-- **Resource Type Effective Cost %:** Percentage of the total Movincloud cost charged to the customer, for each resource type.  
-  *Allows measuring the commercial weight of each category.*
-
-![Types](assets/images/extract/media/image248.png)
-
-##### **"Regions" Section**
-
-In the seventh section, charts focused on the costs generated in each region of each provider are shown to the user.
-
-In detail:
-
-- **Regional Provider Cost %:** Percentage of the total provider cost, for each region.  
-  *Indicates where resources are geographically located and their associated expenses.*
-
-- **Regional Provider Agreement Cost %:** Percentage of the total agreed provider cost, for each region.  
-  *Allows evaluating the convenience of chosen regions based on discounts.*
-
-- **Regional Effective Cost %:** Percentage of the total Movincloud cost charged to the customer, for each region.  
-  *Useful for analyzing the distribution of revenue by geographical area.*
-
-![Regions](assets/images/extract/media/image249.png)
-
-##### **"History" Section**
-
-Finally, in the eighth section, charts focused on the historical costs of each billing account, generated by each subsystem integrated into the Movincloud, are shown to the user.
-
-In detail:
-
-- **System Costs Details:** Comparison between the total provider cost, the total agreed provider cost, and the total customer cost, for all subsystems integrated into the Movincloud.  
-  *Fundamental for retrospective analysis and for evaluating the economic sustainability of the system.*
-
-- **Historical Provider Billing Costs:** History of the trend of total costs for each cloud billing account.  
-  *Helps predict future trends and anticipate spending or budget issues.*
+The three charts show the historical trend of the spending: the daily cost of each billing account (**Historical Billing Accounts Costs**), the cost accumulated over the period (**Accumulated Billing Account History**) and the total spending of each subsystem integrated in Movincloud (**System Cloud Spend**). In the first two charts the dashed series (Forecast) are the projections, the solid ones the real costs. As shown in the figure:
 
 ![History](assets/images/extract/media/image250.png)
 
-#### Limited view for the customer
+### Dashboard Customer
 
-If a user configured with the "LIMITED" parameter is used to access the cost dashboard, the charts available on the dashboard will only relate to the recalculated Movincloud costs, while the actual costs received from the providers will not be visible as they are superfluous, as can be seen in the image.
+The **Dashboard Customer** menu entry opens a dedicated dashboard, with the recalculated Movincloud costs only: the effective costs received from the providers are not visible, as they are superfluous for the end customer.
 
-![Limited cost dashboard](assets/images/extract/media/image251.png)
+Compared with the general dashboard it is more concise and is organised into the **General**, **Organizational Entities**, **Account and services**, **SKU**, **Resources**, **Types and regions** and **History** sections; the period proposed by default is the current month.
 
-### "Usage" Dashboard
+The same view is proposed to the users configured with the “LIMITED” parameter, who therefore see the recalculated costs only, also from the Dashboard entry.
 
-In addition to the main cost dashboard and its related detailed dashboards by resource type, in the Movincloud Costs module, the user can view an additional dashboard, focused on the consumption of inventory resources integrated into the platform.
+![Access to the limited cost dashboard](assets/images/extract/media/image251.png)
 
-By navigating to the Usages section of the module, generic and detailed information on the consumption of individual integrated services/SKUs and their respective resources will be shown.
+### “Usage” dashboard
 
-To access the functionality, above the breadcrumb path, click on the "Usages" tab.
+Besides the cost dashboards, in the Costs module of Movincloud the user can view a further dashboard, focused on the consumption of the inventory resources integrated into the platform.
 
-![Access to "Usages"](assets/images/extract/media/image252.png)
+Browsing to the **Usages** menu entry, generic and detailed information is shown on the consumption of the single integrated services/skus and of their resources. As shown in the figure:
 
-#### Usage section filters
+![Opening "Usages"](assets/images/extract/media/image252.png)
 
-Within the page, a series of filters are available that can be selected simultaneously to filter the dashboard results.
+#### Filters of the Usage section
 
-The main filter is the display period, which can be found in the upper right. Clicking on it will open a selection window (in yellow in the figure) where it will be possible to either enter a custom time range, using the "From" and "To" fields on the left, or select a "smart" time range by clicking directly on the desired choice in the scrollable section on the right.
+The display period is chosen at the top right, as for the Costs section. At the top left, instead, more filters are available than on the cost dashboard: besides **Tags**, **Provider** and **CMP Account** there are **Resource Type**, **Cloud Service** and **Usage Sku**. The last two determine the cloud service and the SKU the charts of the page are built on.
 
-![Usage time filter](assets/images/extract/media/image241.png)
+![Filters of the costs feature](assets/images/extract/media/image249.png)
 
-A series of filters are available in the upper left of the page, allowing you to filter the retrieved resources. Specifically, you can filter by:
+#### Overview of the data shown
 
-- Tag
-- Provider type
-- Subsystem name.
-- Resource type
-- Cloud service name
-- Cloud SKU name
+##### “Sku Resource Daily Average” panel
 
-These filters allow multiple values to be selected and can be combined to achieve the desired granularity.
+The first chart is focused on the SKU selected as a filter by the user and shows the daily average consumed by every resource related to that specific SKU.
 
-![Cost functionality filters](assets/images/extract/media/image242.png)
+It is a summary chart, which tells the user which resources, for a given SKU, are on average used the most and therefore which of them could generate a higher cost.
 
-#### Overview of the data shown in the costs section
+!["SKU resource" section](assets/images/extract/media/image253.png)
 
-##### "SKUs Usage Average" Section
+##### “Skus Daily Average Usage” panel
 
-The first chart represents the daily average consumed by each SKU.
-It is a summary chart that shows the user the general trend of consumption.
+The second chart represents the daily average consumed by every SKU of the selected cloud service.
+It is a summary chart that shows the user the general consumption trend.
 
-For each SKU, in fact, the average consumption and the unit of measure are indicated, within the specified time range, to briefly show which of them are, on average, most used and consequently which of them could generate higher costs for the user.
+For every SKU, in fact, the consumption average and the unit of measure are reported, over the specified time range, to give a summary view of which of them are on average used the most and therefore which of them could generate a higher cost for the user.
 
-![ "SKUs Usage" Section](assets/images/extract/media/image253.png)
+!["Skus Usage" section](assets/images/extract/media/CT01.png)
 
-##### "SKU Resource Average" Section
+##### “Skus Usage” panel
 
-The second chart, on the other hand, is focused on the SKU selected as a filter by the user and shows the daily average consumed by each resource, correlated to the specific SKU.
+A third table reports, for every SKU of the selected cloud service, the price model (Price Model), the service category (Service Category), the SKU name, the total consumption of the period (Usage) and the related unit of measure (Unit of Measure). As shown in the figure:
 
-It too can be classified as a summary chart that provides the user with which resources for a given SKU are, on average, most used and consequently which of them could generate higher costs for the user.
+![Summary panels of the Usage dashboard](assets/images/extract/media/CT02.png)
 
-![ "SKU resource" Section](assets/images/extract/media/image253.png)
+##### “Historical Sku Usage” panel
 
-##### "Historical SKU Usage" Section
+The first time chart shows the daily trend of the consumption of the specific SKU selected as a filter on the dashboard.
 
-The first temporal chart shows the daily consumption trend of the specific SKU, selected as a filter in the dashboard.
+In the case in the figure a constant consumption over time (in hours) is highlighted, useful to the user for later analysis stages.
 
-In the case shown, a constant consumption (in hours) over time is highlighted, useful for the user for subsequent analysis phases.
+!["Historical SKU" section](assets/images/extract/media/CT03.png)
 
-![ "Historical SKU" Section](assets/images/extract/media/image254.png)
+##### “Sku Resources Usage” panel
 
-##### "SKU Resources Usage" Section
+The second time chart shows, instead, the daily trend of the consumption of the specific sku, for every resource related to it.
 
-The second temporal chart, on the other hand, shows the daily consumption trend of the specific SKU, for each resource related to it.
+This chart therefore shows the user the historical detail of the previous chart, highlighting which resources are involved in the consumption of the specific sku and to what extent.
 
-This chart, therefore, shows the user the historical detail of the previous chart, highlighting which resources are involved in the consumption of the specific SKU and to what extent.
+This last chart is particularly useful to the user because it highlights which resources are actually used within a specific sku and, consequently, which of them could bring higher costs to the user or be paid for without even being used. As shown in the figure:
 
-This last chart is particularly useful to the user because it highlights which resources are actually used within a specific SKU and, consequently, which of them could lead to higher costs for the user or be paid for without even being used.
+![Time charts of the Usage dashboard](assets/images/extract/media/image254.png)
 
-![ "SKU Resources" Section](assets/images/extract/media/image255.png)
+### Customising the cost and Usage dashboards
 
-### Cost and Usage dashboard customization
+To customise the dashboards, the [official guide](https://grafana.com/docs/grafana/latest/) can be consulted.
 
-For dashboard customization, please consult the [official guide](https://grafana.com/docs/grafana/latest/)
+### Cost Management
 
-### Reporting Tools
+The **Cost Management** entry makes it possible to split the spending of the tenant into cost centers and to associate a budget, with its warning thresholds, with each of them.
 
-The reporting functionality, specific per feature, allows generating global reports of the information available for the various
-providers. Within the pages, the possibility to create files to facilitate information sharing will also be provided.
+The section is divided into three tabs: **Overview**, **Cost Center** and **Budgets**.
 
-To access the functionality, above the breadcrumb path, click on the "Reports" tab
+The **Overview** tab is a dashboard that summarises the situation of a budget and of a cost center, both selectable at the top of the page, and is organised into the *Budget Overview*, *Cost Center Overview*, *Cloud Details* and *Resources Details* sections.
 
-![Access to Catalog report](assets/images/extract/media/image141.png)
+![Cost Management dashboard](assets/images/extract/media/CT04.png)
+
+#### Cost centers
+
+A cost center groups the resources whose spending is to be followed separately, for example a department, a project or a customer.
+
+From the cost center list, the “Three dots” menu on the right makes it possible to open its detail (“Show”), to edit it (“Edit”) or to delete it (“Delete”); to enable or disable it, the switch in the “Active” column is used instead.
+
+![Cost center menu](assets/images/extract/media/CT05.png)
+
+The read-only detail is organised into the **Overview**, **Assignments** and **Budgets** tabs. From the “Three dots” menu at the bottom of the detail window, the spending analysis is opened with “Show Analytics”.
+
+To create one, from the “Cost Center” tab start the creation with the “Create Cost Center” button and follow the three-step wizard:
+
+1. **Basic Info** – name and description of the cost center.
+2. **Assignments** – the rules by which the resources are assigned to the cost center: by tag, by resource type, by single resource or by subsystem. The criteria can be combined with each other.
+3. **Review** – the summary of what has been entered, to be confirmed in order to create the cost center.
+
+![Cost center creation](assets/images/extract/media/CT06.png)
+
+#### Budget
+
+A budget sets the spending amount planned for a period and warns when the spending gets close to that threshold or exceeds it.
+
+![Budget](assets/images/extract/media/CT07.png)
+
+The creation is started from the “Budgets” tab with the “Create Budget” button and follows a four-step wizard: **Basic Info**, **Select scope**, **Alerts** and **Review**.
+
+![Budget creation](assets/images/extract/media/CT08.png)
+
+In the first step the following are entered:
+
+- The **name** and the **description** of the budget.
+- The **validity** (Budget Validity): monthly (Monthly), quarterly (Quarterly) or yearly (Yearly), and the **start date**.
+- The **currency** and the planned **amount**.
+- The **“Allocate to cost center/tenant”** option: if it is enabled, in the next step it is possible to choose whether to assign the budget to a cost center or to the whole tenant; if it is not, the budget is not allocated.
+
+In the **Alerts** step the warnings are defined: one or more thresholds, expressed as an amount or as a percentage of the budget, and the e-mail addresses the notification is to be sent to.
+
+!!! note "Note"
+    Besides the configured thresholds, a notification is always sent when 100% of the budget is reached.
+
+The detail of a budget is organised into two tabs: **Overview**, with the amount, the validity and the start and end dates, and **Alerts**, where the budget consumption bar and the history of the warnings sent are shown, with date and time (Timestamp), exceeded threshold (Threshold), detected spending (Spent) and overshoot (Overshoot). From the “Three dots” menu at the bottom of the detail window, the “Force thresholds evaluation” entry runs the threshold check immediately, without waiting for the periodic one. The spending analysis is opened with “Show Analytics”.
+
+![Budget detail](assets/images/extract/media/CT09.png)
+
+### Reporting tools
+
+The reporting feature, specific per feature, makes it possible to generate global reports of the information available for the various
+providers; within the pages it is also possible to create files, to make sharing the information easier.
+
+To access the feature, select the **Reports** menu entry. As shown in the figure:
+
+![Opening the cost report](assets/images/extract/media/image141.png)
 
 #### Available report types
 
-- **Cost Summary** – Summary of total cost per service, based on the selected filter combination.
-- **Cost Summary – Group by Resource Type** – Summary of total cost per service, with an indication of the number of resources involved, based on the selected filter combination.
-- Cost Details – Detail of daily regional cost per resource, based on the selected filter combination.
-- **Cost Details – Group by Resource Type** – Detail of total daily cost per service, with an indication of the number of resources involved, based on the selected filter combination.
-- **FinOps Report** – Summary of total costs and total resource usage according to the FinOps FOCUS standard, for financial optimization of cloud services, based on the selected filter combination.
+The report types are proposed by the platform at creation time and may vary depending on the configuration. The ones provided for the costs are:
+
+- **Costs Summary** – Summary of the costs, based on the selected combination of filters.
+- **Costs Summary - Group By Resource** – Summary of the costs grouped by resource type.
+- **Costs Details** – Detail of the costs over time, based on the selected combination of filters.
+- **Costs Details - Group By Resource** – Detail of the costs over time, grouped by resource type.
+- **Cost Center Summary** – Summary of the costs per cost center.
+- **Budget Overview** – Overview of the budgets with the consumption detail.
+- **Budget - Consumption Detail** – Detail of the budget consumption per resource and SKU.
+- **FinOps Report** – FinOps report.
 
 #### Creating a report
 
-In the upper right of the page, we can click on the "New Report" button to start creating a report. Specifically, a modal window appears containing the list of available report types.
+At the top right of the page the “New Report” button can be clicked to start the creation of a report; specifically, a modal is displayed containing the list of the available report types. As shown in the figure:
 
-![New report creation](assets/images/extract/media/image142.png)
+![Creating a new report](assets/images/extract/media/image142.png)
 
-Once the report type is selected, click on the “Configure” button to select the providers to include in the report. In the newly opened window, you will find the “Provider” field, which allows you to select one or more pre-existing providers in the system. Subsequently, it is possible to select one or more subsystems to include in the report; if no providers are selected, no subsystem can be selected. Finally, there is a “tag” section to include only resources that have the entered tag.
+Once the report type has been selected, click the “Configure” button to state the content of the report. In the window that opens, in the “Report Data” section, it is possible to select:
+
+- The **reference period** (Date Range), entering the start and end dates.
+- One or more **providers** among those present in the system; until at least one provider is selected the subsystem list stays empty.
+- One or more **subsystems** (Subsystem) to be included in the report.
+- The **tags**, to include only the resources that carry the entered tag.
+
+!!! note "Note"
+    Some report types, for example “Budget Overview”, have no parameters: after “Configure” the platform simply asks for confirmation to generate the report straight away.
+
+As shown in the figure:
 
 ![Report configuration](assets/images/extract/media/image143.png)
 
-At this point, the user can choose between two different actions:
+At this point the user can choose between two different actions:
 
 - Create a static report that will be saved in the system.
-- Schedule a job that generates the report periodically.
+- Schedule a recurring generation of the report.
 
-To confirm the creation of a static report, verify that "One-Shot" has been selected for the "Report type" field and click the "Submit" button at the bottom.
+To confirm the creation of a static report, check that “One-Shot” has been selected for the “Report type” field and click the “Submit” button at the bottom.
 
-After a loading period, the newly generated report will be visible in the list.
+After a loading period, the report just generated can be seen in the list. As shown in the figure:
 
-![List of generated reports](assets/images/extract/media/image144.png)
+![List of the reports produced](assets/images/extract/media/image144.png)
 
-##### Report Scheduling
+##### Scheduling the report
 
-If, instead, you want to schedule automatic report execution, you will need to select “Recurring” for the “Report Type” field. In this case, the window updates to show additional parameters for configuring the periodic report.
+If, instead, the automatic execution of the reports is to be scheduled, it is necessary to select “Recurring” for the “Report Type” field; in this case the window is updated to show the additional parameters for the configuration of the periodic report.
 
-The parameters to enter are:
+In the “Report Data” section the period is no longer stated with a single pair of dates, but by choosing one of the three modes of the **Schedule Dates Mode** field:
 
-- Period: allows selecting the report sending frequency (hourly, daily, ...).
-- "Receive only if not empty" if selected, the file will not be sent when no information is present inside
-- Report Language: allows selecting the language used in the report.
-- File format: allows selecting one or more file types to include in the email.
-- User E-mails: allows entering an email address to send reports to. After entering an email, it is necessary to press “Enter” on the keyboard to confirm its insertion. Once pressed, the newly entered email will move to the bottom box, and the field will be cleared to allow the insertion, if necessary, of a new email.
+- **Time Period**: a period relative to the execution of the report, chosen from the “Data Period” list.
+- **Last N days**: the number of days to be considered backwards from the execution of the report.
+- **Fixed Dates**: fixed start and end dates.
 
-![Scheduled report parameters](assets/images/extract/media/image145.png)
+In the “Delivery Options” section the following are stated:
 
-Having configured all parameters, the “Submit” button will become clickable. Click it to confirm the insertion, and after a loading period, the newly generated report will be visible in the list.
+- **Report’s language**: the language used in the report.
+- **File format**: one or more file types to be included in the mail.
+- **User E-mails**: the mail addresses the reports are to be sent to; after entering a mail address it is necessary to press “Enter” on the keyboard to confirm it, and once pressed the mail address just entered moves to the box at the bottom and the field is cleared, to allow a new mail address to be entered if needed.
 
-![List of generated reports](assets/images/extract/media/image144.png)
+In the “Schedule Options” section the following are stated:
 
-##### List of Scheduled Reports
+- **Period**: how often the report is sent (Hourly, Daily, Weekly, Monthly, Yearly). Choosing **Advanced**, the “Cron Expression” field appears instead, where the cron expression is written directly. The times stated are in UTC.
+- **First schedule now**: if selected, the first report is generated and sent straight away; clearing it makes the “First Schedule Date” and “First Schedule Time” fields appear, that is the moment from which the schedule becomes active.
+- **Do not set end schedule date**: if selected the schedule has no expiry; clearing it makes the “End Schedule Date” and “End Schedule Time” fields appear.
+- **Receive only if not empty**: if selected, the file is not sent when it contains no information. As shown in the figure:
 
-To view the list of scheduled reports, select the “Scheduled” tab located at the top left of the reports page.
+![Parameters of the scheduled reports](assets/images/extract/media/image145.png)
 
-![List of scheduled reports](assets/images/extract/media/image146.png)
+Once all the parameters have been configured the “Submit” button becomes clickable; click it to confirm and, after a loading period, the report just generated can be seen in the list.
 
-On this page, you will find the list and related information of the scheduled reports present in the system. For each result, by clicking the “Three dots” button on the right, three operations can be performed:
+![List of the reports produced](assets/images/extract/media/image144.png)
 
-- View the last generated report.
-- Edit the schedule settings; it will not be possible to modify the selected providers or subsystems.
-- Delete the schedule to stop sending emails.
+##### List of the scheduled reports
+
+To view the list of the scheduled reports, select the “Scheduled” tab at the top left of the reports page. As shown in the figure:
+
+![List of the scheduled reports](assets/images/extract/media/image146.png)
+
+On this page there is the list of the scheduled reports present in the system with their information. For every result it is possible, by clicking the “Three dots” button on the right, to perform four operations:
+
+- View the last report generated.
+- Edit the settings of the schedule; it is not possible to change the selected providers or subsystems.
+- Enable or disable the schedule, to suspend the sending temporarily without losing the configuration.
+- Delete the schedule to stop the e-mails being sent. As shown in the figure:
 
 ![Editing a schedule](assets/images/extract/media/image147.png)
 
-##### Report Usage
+##### Using the reports
 
-By clicking on the row of a static report, or using the “Show report” button available for scheduled reports, you will be able to view the detail page of the selected report.
+Clicking the row of a static report, or using the “Show report” button available for the scheduled reports, opens the detail page of the selected report.
 
-Within the Inventory report summary, there is a "Stats" section which includes the number of disks, interfaces, networks, and virtual machines belonging to the selected provider.
+Within the page there are, at the top, the total provider costs (“TOTAL COSTS”), the total Movincloud costs (“TOTAL CMP COSTS”) and the reference period of the report and, below them, the summary table of the data. On the right there are two buttons: “PRINT” and “EXPORT”.
 
-Below the “Stats” section, there are the filters used by the user to generate the report.
+Clicking the “PRINT” button, a print preview modal appears. To print the report, click the “Print” button at the bottom right; the printing then starts.
 
-Below the filters, there is a summary table of resources belonging to the providers. On the right, there are two buttons: “PRINT” and “EXPORT”.
+Clicking the “EXPORT” button, the report can be exported in “.csv”, “.json” or “.pdf” format.
 
-Clicking the “PRINT” button brings up a print preview modal. To print the report, click the “Stampa” (Print) button in the lower right; at this point, the printing of the aforementioned will start.
-
-Clicking the “EXPORT” button allows exporting the report in “.csv”, “.json” or “.pdf” format.
-
-To return to the “Results” tab, click the “CLOSE” button in the lower right, or click the left-pointing arrow in the upper left, next to the report title.
+To go back to the “Ready” tab, click the “CLOSE” button at the bottom right, or the left-pointing arrow at the top left, next to the title of the report.
 
 ![Report details](assets/images/extract/media/image148.png)
