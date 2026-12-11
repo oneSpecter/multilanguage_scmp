@@ -1,573 +1,521 @@
 # Catalog
 
-The Catalog section has three important features:
+The Catalog section has three main features:
 
-- Displaying the list of installable assets retrieved from providers, along with their associated prices and regions.
-- Enabling the tenant administrator to define items that can be subsequently used for provisioning.
-- Enabling the tenant administrator to define items that can be subsequently used within What If module simulations.
+- Showing the list of installable assets collected from the providers, with their prices and the regions they can be associated with.
+- Allowing the tenant administrator to define the items that will later be used for provisioning.
+- Allowing the tenant administrator to define the items that will later be used inside the simulations of the What If module.
 
-The retrieved prices, in addition to being visible within the asset's details, are used for What If scenarios and cost calculation.
+The collected prices, besides being visible inside the asset detail, are used for the What If scenarios and for cost
+calculation.
 
-To access the Catalog functionality, click on the bento button in the upper left corner.
+To reach the Catalog feature, in the left side menu click on the "Catalog" entry: the menu expands and shows the pages of the module.
 
-Then, click on "Catalog".
+![Accessing Catalog](assets/images/extract/media/image149.png)
 
-![Accesso a Catalog](assets/images/extract/media/image149.png)
+At this point the user is inside the "Resources" page.
 
-At this point, the user is on the "Resources" tab page.
-
-We can divide the functionality into 3 sections to specify its behavior:
+The feature can be split into 3 sections in order to describe its behaviour:
 
 - Movincloud catalog items (yellow box in the image).
 - Provider catalog items (green box in the image).
-- Movincloud catalog services and blueprints (red box in the image).
+- Movincloud catalog services, reports and blueprints (red box in the image).
 
-Below, we will analyze each group of functionalities separately.
+Each group of features is analysed separately below.
 
-![Catalogo della Movincloud](assets/images/extract/media/image150.png)
+![The Movincloud catalog](assets/images/extract/media/image150.png)
 
-### Movincloud Catalog Item Management
+### Managing Movincloud catalog items
 
-On the page, there is a series of filters that, once selected and by clicking on the magnifying glass button, will be used to filter the list of results.
+The free text search field is always available in the page, while the other filters are opened with the "Filters" button; once they are set, click on the "Search" button to filter the result list
 
-![ Catalogo Movincloud filtrato](assets/images/extract/media/image151.png)
+![Filtered Movincloud catalog](assets/images/extract/media/image151.png)
 
-!!! warning "Association between Movincloud catalog resource/SKU and Provider catalog resource/SKU"
+!!! warning "Association between a Movincloud catalog resource/SKU and a provider catalog resource/SKU"
 
-    To allow the system to correctly calculate costs, it is necessary that the Movincloud catalog resource or SKU contains a reference to the actual ID retrieved from the provider (as explained in this section) in order to correctly overwrite the cost of the resource / SKU.
+    To let the system calculate costs correctly, the Movincloud catalog resource or SKU must contain a reference to the actual id collected from the provider (as explained in this section), so that the cost of the resource / SKU is overridden correctly
 
-Next to the magnifying glass button, there is an "X" button to reset the filters and the resource table.
+Next to the "Search" button there is the button that clears the filters and the resource table.
 
-Below the search filter, there is a search filter for tags.
+Among the filters opened by the "Filters" button there is the search by tag.
 
-Click on it and select a tag; at this point, the table returns the resources associated with the tag selected by the user.
+Click on it and select a tag: the table then returns the resources associated with the tag selected by the user.
 
-#### Resources and relationships between resources
+At the top right, the "Distribution" button shows or hides two pie charts that summarise the distribution of the resources by type and between confidential and non confidential ones.
 
-Within the Movincloud, it is possible to configure a "Relationship" type resource. This relationship allows mapping machines from various providers to modify their costs and enable their use in other functionalities (e.g., for cost calculation).
+#### Resources and relations between resources
 
-!!! warning "Automatic Relationships"
+Inside Movincloud it is possible to configure a resource of type "Relation"; this relation makes it possible to map the machines of the various providers in order to change their costs and to allow their use in the other features (for example for cost calculation)
 
-    If a price list resource with the provider's UUID but no relationship is present in the Movincloud catalog, the relationship will be created automatically, and costs will be updated accordingly.
-    After a few minutes, the relationship will also be visible within the catalog.
+!!! warning "Automatic relations"
 
-To access the relationships page, click the "Movincloud Resources" tab at the top of the Catalog functionality.
+    If the Movincloud catalog contains a price list resource that carries the provider UUID but has no relation, the relation is created automatically and the costs are updated accordingly.
+    After a few minutes the relation is visible inside the catalog as well
 
-![Accesso a "Movincloud resources"](assets/images/extract/media/image152.png)
+To reach the relations page, in the left side menu under "Catalog" click on the entry of the Movincloud catalog resources ("SCMP Resources")
 
-At the top, there is a filter section that allows searching by:
+![Accessing the Movincloud catalog resources](assets/images/extract/media/image152.png)
 
-- "Search": allows entering free text for searching.
-- "Search By tags": allows searching using tags associated with resources.
-- "Search by Service name": allows searching by service name.
+The free text search field is always available, while the other filters are opened with the "Filters" button:
 
-##### Resource Export
+- "Select Tag": allows searching through the tags associated with the resources.
+- "Select type": allows searching the resources of a single type.
 
-To export the list of Catalog resources present in the list, on the page, in the upper right corner, click on the hamburger menu, and then click on "Export".
+##### Exporting the resources
 
-The operator will have the option to export the list of results in .csv and/or .json format.
+To export the list of catalog resources contained in the list, at the top right of the page click on the "Export" button and choose the format
 
-![Scaricare la lista di risultati](assets/images/extract/media/image153.png)
+The operator can export the result list in .csv and/or .json format.
 
-##### Forced Catalog Update Functionality
+![Downloading the result list](assets/images/extract/media/image153.png)
 
-Through the Force Sync functionality, it is possible to request a catalog update by clicking on the hamburger menu and then clicking on "Force Sync".
+##### Forced catalog update
 
-![Funzionalità Force Sync](assets/images/extract/media/image154.png)
+Through the Force Sync feature it is possible to request a catalog update by clicking the "Force Sync" button at the top right of the page
 
-##### Catalog Relationship Creation
+![The Force Sync feature](assets/images/extract/media/image154.png)
 
-To create a resource in the Catalog, always on the page, in the upper right corner, click on the hamburger menu, and then click on "Add Catalog Resource".
+##### Creating a catalog relation
 
-![Opzione per aggiungere una risorsa](assets/images/extract/media/image155.png)
+To create a resource in the Catalog, at the top right of the page click on the "Add Catalog Resource" button.
 
-At this point, the user is on the page where they can select the type of resource to create.
+![Option to add a resource](assets/images/extract/media/image155.png)
 
-![Selezione del tipo di risorsa da creare](assets/images/extract/media/image156.png)
+At this point the user is inside the page where the type of resource to create can be selected
 
-From the dropdown menu, select the type of resource to create. Then, click the "Next" button. You will be on the resource compilation page.
+![Selecting the type of resource to create](assets/images/extract/media/image156.png)
 
-![Esempio di form per la creazione di una relazione](assets/images/extract/media/image157.png)
+From the dropdown select the type of resource to create (VM, STORAGE, NETWORK, K8S or SECURITY). Then click on the "Next" button: the second step lists the taxonomies available for the chosen type, with name, description and version. Selecting one with the arrow on the right leads to the resource form; if only one taxonomy exists for the chosen type, the step is skipped automatically.
 
-The individual parameters to be entered in the "Properties" section are specified in the table:
+![Example of the form used to create a relation](assets/images/extract/media/image157.png)
 
-Mandatory parameters are indicated with \*
+The single parameters to enter in the "Properties" section are described in the table:
+
+Mandatory parameters are marked with \*
 
 | **Name** | **Type** | **Description** | **Example** |
 |----|----|----|----|
-| category | string | Enter the resource's category | CAT0004BT |
-| Price list code | string | Enter the price list identifier code from which associations are derived | PRC005DE |
-| confidential | boolean | If enabled, indicates that the resource is confidential | false |
-| description | string | Enter a free description of the resource | Low end machine |
-| Name\* | string | Enter the resource name | 8Core16GB- small |
-| RAM(GIB)\* | integer | Enter here the quantity in GiB used by the machines included in the relationship | 16 |
-| VCPU\* | integer | Enter here the number of vCPUs used by the machines included in the relationship | 8 |
+| Category | string | Enter the category the resource belongs to | CAT0004BT |
+| Price List Code\* | string | Enter the identifier of the price list the associations are taken from | PRC005DE |
+| Confidential | boolean | When enabled, it marks the resource as confidential | false |
+| Description | string | Enter a free description of the resource | Low end machine |
+| Name\* | string | Enter the name of the resource | 8Core16GB- small |
+| Operating System\* | string | Enter the operating system of the resource | Ubuntu 22.04 LTS |
+| RAM(GiB)\* | integer | Enter here the amount of GiB used by the machines added to the relation | 16 |
+| vCPUs\* | integer | Enter here the number of vCPUs used by the machines added to the relation | 8 |
 
-On the resource creation page, fill in all fields in the "Properties" section. After doing this, select one or more tags for the "Add Movincloud tag…" field and fill in notes in the "Tags & Note" section.
+The fields listed above are those of the catalog VM taxonomy: choosing another resource type, the "Properties" section offers the fields defined by the matching taxonomy.
 
-![Sezione tag e note](assets/images/extract/media/image158.png)
+Inside the resource creation page, fill in all the fields of the "Properties" section. After that, select one or more tags in the "Add Movincloud tag…" field and write the notes inside the "Tags & Notes" section
 
-In the "Relations" section, open the left section. Subsequently, it is possible to use the "search" filters with free text or select a "System Type" from those available to filter the resource table.
+![Tags and notes section](assets/images/extract/media/image158.png)
 
-Once the resource to be associated is identified, drag and drop it from the right side of the page to the left side.
+Inside the "Relations" section, open the panel on the left: the "Resources that can be added" table is filtered with the "Search by name" field, with the "System Type" menu and, for VMs, with the "CPUs" and "RAM" menus
 
-It is possible to add only one resource per provider type. If the user tries to insert another resource from the same provider, a pop-up will appear inviting the user to add only one resource per provider.
+Once the resource to associate has been found, click on the "+" button on its row: the resource is moved to the left part of the page. The "-" button next to an already associated resource removes it from the relation.
 
-![Selezione del provider per associare le risorse](assets/images/extract/media/image159.png)
+Only one resource per provider type can be added: if the user tries to add another resource of the same provider, a message points it out.
 
-We can make a "single" association by entering only one machine in this section. In this way, the system allows us to manually select a customized price to associate with the resource in the "Cost" section below. To do this, select the billing interval (hourly, daily, weekly, monthly) and enter the cost relative to the selected period on the right.
+!!! info "Exceptions to the one resource per provider limit"
 
-![Sezione costi delle relazioni](assets/images/extract/media/image160.png)
+    For VMware subsystems the limit applies to each single subsystem, so resources of several vCenters can be associated; for K8S resources the limit is not applied. The maximum number of resources that can be associated depends anyway on the taxonomy of the resource.
 
-By selecting more than one machine per provider, the cost section is automatically hidden; the applied costs will be defined by the percentages configured in the subsystems.
+![Selecting the provider to associate the resources](assets/images/extract/media/image159.png)
 
-![Risorse associate alla risorsa Movincloud](assets/images/extract/media/image161.png)
+A "single" association can be made by adding only one machine in this section; this way the system allows selecting manually, in the "Cost" section below, a custom price to associate with the resource. To do so, select the billing interval (hourly, daily, weekly, monthly) and enter on the right the cost for the selected period.
 
-Once the resources are related, an illustrative diagram will automatically be created in the 'Relations Chart' section.
+![Cost section of the relations](assets/images/extract/media/image160.png)
 
-![Creazione automatica del Relation Chart](assets/images/extract/media/image162.png)
+The "Cost" section can be filled in even when several resources are associated, but the custom price only makes sense for a single association: with more resources in relation the applied costs are defined by the percentages configured in the subsystems.
 
-Finally, in the bottom right, click the "Save" button to save the changes. A banner will appear at the bottom, notifying the user of the successful resource creation, and the user will be redirected to the page containing the list of resources.
+![Resources associated with the Movincloud resource](assets/images/extract/media/image161.png)
 
-##### Using the Catalog Table
+Once the resources have been added to the relation, an explanatory diagram is created automatically in the 'Relations Chart' section.
 
-###### Resource Summary View
+![Automatic creation of the Relation Chart](assets/images/extract/media/image162.png)
 
-To view the data of an Movincloud resource, on the "Resources" page of Catalog, in the list of resources, click on the record of interest for a resource. A window will appear showing brief information about the identified resource: System, Name, Size, Update Date, RAM, and CPU as shown in the following image.
+Finally, at the bottom right, click on the "Save" button to save the changes. A banner appears at the bottom informing the user that the resource has been created, and the user is redirected to the page with the resource list.
 
-![Dettaglio rapido delle risorse di catalogo](assets/images/extract/media/image163.png)
+##### Using the Catalog table
 
-###### Viewing Catalog Relationships
+###### Viewing the resource summary
 
-To view the data of an Movincloud resource, on the "Resources" page of Catalog, in the list of resources, click on the kebab menu for a resource and then click on "Show".
+To view the data of a Movincloud resource, in the "Resources" page of Catalog, in the resource list, click on the record of interest: a window appears with a few pieces of information about the resource: System, Name, Size, Update date, RAM and CPU, as shown in the following image.
 
-![Accesso alla risorsa in modalità view](assets/images/extract/media/image164.png)
+![Quick detail of the catalog resources](assets/images/extract/media/image163.png)
 
-After doing this, the user is on the resource page in view mode, where they can see the data but cannot modify it.
+###### Viewing the catalog relations
 
-![Dettaglio completo delle risorse di catalogo](assets/images/extract/media/image165.png)
+To view the data of a Movincloud resource, in the "Resources" page of Catalog, in the resource list, click on the kebab menu of a resource and then on "Show".
 
-The detail of a resource is divided into various sections:
+![Opening the resource in view mode](assets/images/extract/media/image164.png)
+
+After that, the user is inside the resource page in view mode, where the data can be read but not changed.
+
+![Full detail of the catalog resources](assets/images/extract/media/image165.png)
+
+The detail of a resource is split into several sections:
 
 - Details.
 - Properties.
 - Tags & Notes.
 - Relations.
-- Cost, if present.
+- Cost, when present
 - Relations Chart.
 
-![Sezione proprietà degli elementi del catalogo](assets/images/extract/media/image166.png)
+![Properties section of the catalog items](assets/images/extract/media/image166.png)
 
-![Sezione Tags & Note degli elementi del catalogo](assets/images/extract/media/image167.png)
+![Tags & Notes section of the catalog items](assets/images/extract/media/image167.png)
 
-![Sezione delle relazioni del catalogo Movincloud](assets/images/extract/media/image168.png)
+![Relations section of the Movincloud catalog](assets/images/extract/media/image168.png)
 
-![Sezione Relations Chart delle risorse](assets/images/extract/media/image169.png)
+![Relations Chart section of the resources](assets/images/extract/media/image169.png)
 
-In the bottom right, click the "Close" button. The user will be redirected to the "Resources" page of Catalog.
+At the bottom right, click on the "Close" button. The user is redirected to the "Resources" page of Catalog.
 
-###### Editing Catalog Relationships
+###### Editing the catalog relations
 
-To modify an Movincloud resource, on the "Resources" page of Catalog, in the list of resources, click on the kebab menu for a resource and then click on "Edit".
+To edit a Movincloud resource, in the "Resources" page of Catalog, in the resource list, click on the kebab menu of a resource and then on "Edit".
 
-![Accesso alla risorsa in modalità edit](assets/images/extract/media/image170.png)
+![Opening the resource in edit mode](assets/images/extract/media/image170.png)
 
-After doing this, the user is on the resource page in edit mode. Unlike 'Show' mode, in 'Edit' mode, it is possible to modify the Properties section and the Cost section.
+After that, the user is inside the resource page in edit mode: unlike 'Show' mode, in 'Edit' mode the Properties, Tags & Notes, Relations and Cost sections can be changed.
 
-In the bottom right, click the "Save" button. At this point, a banner will appear at the bottom, notifying the user of the successful resource update.
+At the bottom right, click on the "Save" button. A banner then appears at the bottom informing the user that the resource has been updated.
 
-In addition, the user will be redirected to the "Resources" page of Catalog.
+The user is also redirected to the "Resources" page of Catalog.
 
-![Modifica della relazione](assets/images/extract/media/image171.png)
+![Editing the relation](assets/images/extract/media/image171.png)
 
-###### Deleting Catalog Relationships
+###### Deleting the catalog relations
 
-To delete an Movincloud resource, on the "Resources" page of Catalog, in the list of resources, click on the kebab menu for a resource and then click on "Delete".
+To delete a Movincloud resource, in the "Resources" page of Catalog, in the resource list, click on the kebab menu of a resource and then on "Delete".
 
-![Eliminazione di una risorsa](assets/images/extract/media/image172.png)
+![Deleting a resource](assets/images/extract/media/image172.png)
 
-Once done, a modal appears where it is necessary to click the "Remove" button to confirm the resource deletion.
+A modal then appears, where the "Remove" button must be clicked to confirm the deletion of the resource
 
-![Conferma eliminazione della risorsa](assets/images/extract/media/image173.png)
+![Confirming the deletion of the resource](assets/images/extract/media/image173.png)
 
-#### Resources and relationships between SKUs
+#### Resources and relations between SKUs
 
-Within the Movincloud, it is possible to configure an "Movincloud SKU" type resource. This relationship allows mapping SKUs received from providers to define their costs and the unit of measure displayed in the system.
+Inside Movincloud it is possible to configure a resource of type "Movincloud SKU"; this relation makes it possible to map the SKUs received from the providers in order to define their costs and the unit of measure shown in the system.
 
-To access the SKUs page, click the "Movincloud SKU" tab at the top of the Catalog functionality.
+To reach the SKU page, in the left side menu under "Catalog" click on the entry of the Movincloud SKUs ("SCMP SKUs")
 
-![Accesso a "Movincloud SKU"](assets/images/extract/media/image174.png)
+![Accessing the Movincloud SKUs](assets/images/extract/media/image174.png)
 
-At the top, there is a filter section that allows searching by:
+At the top there is a filter section that allows searching by:
 
-- "Search": allows entering free text for searching.
-- "Search By tags": allows searching using tags associated with resources.
-- "Search by Service name": allows searching by service name.
+- the search field: allows entering free text for the search.
+- "Select Tag": allows searching through the tags associated with the resources.
+- "Select Service Name": allows searching by service name.
 
-##### Export of Catalog Resources
+##### Exporting the catalog resources
 
-To export the list of Catalog resources present in the list, always on the "Movincloud" tab page, in the upper right corner, click on the hamburger menu, and then click on "Export".
+To export the list of catalog resources contained in the list, still inside the Movincloud SKU page, at the top right click on the hamburger menu and then on "Export".
 
-The operator will have the option to export the list of results in .csv and/or .json format.
+The operator can export the result list in .csv and/or .json format.
 
-![Scaricare la lista di risultati](assets/images/extract/media/image153.png)
+![Downloading the result list](assets/images/extract/media/image153.png)
 
-##### Creating a Catalog SKU Relationship
+##### Creating a catalog SKU relation
 
-To create a resource in the Catalog, always on the "Movincloud" tab page, in the upper right corner, click on the hamburger menu, and then click on "Add Catalog Resource".
+To create a resource in the Catalog, still inside the Movincloud SKU page, at the top right click on the hamburger menu and then on "Add Catalog Resource".
 
-![Opzione per aggiungere una risorsa “SKU”](assets/images/extract/media/image175.png)
+![Option to add a "SKU" resource](assets/images/extract/media/image175.png)
 
-At this point, the user is on the "SKU" resource creation page. Click on the accordions on the page to view their details.
+At this point the user is inside the creation page of a "SKU" resource; click on the accordions in the page to see their details.
 
-![IPagina di creazione “SKU”](assets/images/extract/media/image176.png)
+!["SKU" creation page](assets/images/extract/media/image176.png)
 
-In the "Properties" section, fill in all fields defined in the table.
+In the "Properties" section fill in all the fields defined in the table.
 
-Mandatory parameters are indicated with \*
+Mandatory parameters are marked with \*
 
-|**Name** | **Type** | **Description** | **Example** |
+|**Name**      | **Type** | **Description** | **Example** |
 |----|----|----|----|
-| Price list code | string | Enter the price list identifier code from which associations are derived | PRI002FG |
-| description | string | Enter a free description of the SKU | This sku is the basic vm on this provider |
-| name * |string | Enter the SKU name | Simple vm sku |
-| Service name | string | Enter the name of the service related to the SKU | enter the service name |
-| unit | string | Enter text that will be used as the "unit of measure" displayed across all functionalities | MB/hour |
-| Unit conversion Expression * | string | Enter the conversion formula between the value received from the provider and the value that will be used in the Movincloud (conversion between the provider's unit of measure and the unit of measure indicated in the SKU relationship) "$var" indicates the value received from the provider | $var * 24 / 100 |
+| Price list code | string |Enter the identifier of the price list the associations are taken from | PRI002FG |
+| description | string  | Enter a free description of the sku | This sku is the basic vm on this provider |
+| name \* |string |Enter the name of the SKU  |Simple vm sku |
+| Service name  | string  | Enter the name of the service related to the SKU  | enter the name of the service |
+| unit  | string  | Enter a text that will be used as the "unit of measure" shown in every feature | MB/hour |
+| Unit conversion Expression \* | string  |Enter the conversion formula between the value received from the provider and the value that will be used in Movincloud (conversion between the provider unit of measure and the unit of measure set in the SKU relation). "$var" stands for the value received from the provider | $var * 24 / 100 |
 
-![Compilazione dei campi, selezione Properties](assets/images/extract/media/image177.png)
+![Filling in the fields, Properties section](assets/images/extract/media/image177.png)
 
-After entering the conversion formula, it is necessary to click the "Test expression" button to verify its correctness.
+After entering the conversion formula, the "Test expression" button must be clicked to check that it is correct.
 
-If it has been entered correctly, the button will turn "Green" with "TEST OK" written on it; otherwise, it will turn "Red" with "KO". In this case, the possibility of saving the relationship is inhibited.
+If it has been entered correctly the button turns green and reads "Test OK"; otherwise it turns red and reads "Test failed", the formula field is marked as invalid and the relation cannot be saved.
 
-![Conferma della formula di conversione](assets/images/extract/media/image178.png)
+![Confirmation of the conversion formula](assets/images/extract/media/image178.png)
 
-Subsequently, select one or more tags for the "Add Movincloud tag…" field and fill in notes in the "Tags & Note" section.
+Then select one or more tags in the "Add Movincloud tag…" field and write the notes inside the "Tags & Notes" section.
 
-In the "Relation" section, it is possible to select one or more SKUs from the various provider catalogs to relate them and unify their costs. To do this, click on the "Composition" section on the left; a dark section will open where, using drag and drop, we can move the available SKUs to the right section.
+In the "Relation" section one or more SKUs coming from the various provider catalogs can be selected, in order to relate them to each other and unify their costs; to do so click on the "Composition" section on the left: a dark panel opens where, using drag and drop, the available SKUs can be moved to the right part.
 
-In the right section, filters can be used to display only relevant results. The available filters are: the origin provider, the service name, and a free text field (in yellow in the image).
+In the right part the filters can be used to show only the relevant results. The available filters are: the source provider, the service name and a free text field (in yellow in the image).
 
-![Drag and drop Relazioni SKU](assets/images/extract/media/image179.png)
+!!! info "Note"
+    The images that follow have not been updated: at the date of this revision no environment is available to take new screenshots.
 
-Once the resources are related, an illustrative diagram will automatically be created in the 'Relations Chart' section.
+![Drag and drop of the SKU relations](assets/images/extract/media/image179.png)
 
-![Creazione automatica del Relation Chart](assets/images/extract/media/image180.png)
+Once the resources have been added to the relation, an explanatory diagram is created automatically in the 'Relations Chart' section.
 
-Finally, click the save button to confirm the creation of the SKU relationship. Upon completion, you will return to the page containing the list of SKU relationships, where you can find the new relationship in the list.
+![Automatic creation of the Relation Chart](assets/images/extract/media/image180.png)
 
-##### Using the Catalog Table
+Finally, click the save button to confirm the creation of the SKU relation; at the end the page with the list of SKU relations opens again, where the new relation can be found inside the
+list.
 
-###### Catalog Resource Summary View
+##### Using the Catalog table
 
-To view the data of an SKU resource, in the list of resources, click on the record of interest for a resource. A checkbox will appear showing brief information about the identified resource: System, Name, Size, Update Date, name, and service as shown in the following image.
+###### Viewing the catalog resource summary
 
-![Dettaglio rapido delle risorse SKU](assets/images/extract/media/image181.png)
+To view the data of a SKU resource, in the resource list, click on the record of interest: a window appears with a few pieces of information about the resource: System, Name, Size, Update date, name and service, as shown in the following image.
 
-###### Viewing Relationships in the Catalog
+![Quick detail of the SKU resources](assets/images/extract/media/image181.png)
 
-To view the data of an SKU resource, in the list of resources, click on the kebab menu for a resource and then click on "Show".
+###### Viewing the relations in the Catalog
 
-![Accesso alla risorsa in modalità view](assets/images/extract/media/image182.png)
+To view the data of a SKU resource, in the resource list, click on the kebab menu of a resource and then on "Show".
 
-After doing this, the user is on the resource page in view mode, where they can see the data but cannot modify it.
+![Opening the resource in view mode](assets/images/extract/media/image182.png)
 
-![Dettaglio completo delle risorse di catalogo](assets/images/extract/media/image183.png)
+After that, the user is inside the resource page in view mode, where the data can be read but not changed.
 
-The detail of a resource is divided into various sections:
+![Full detail of the catalog resources](assets/images/extract/media/image183.png)
+
+The detail of a resource is split into several sections:
 
 - Details.
 - Properties.
-- Tags & Notes: where in the "Provider Tags…" field it is not possible to select a tag, as it is automatically obtained from the subsystem it belongs to; the "Add Movincloud Tag…" field allows selecting tags from a list or entering one manually; in the Notes field, it is possible to enter a text note.
-- Relations: where provider SKUs are present in relation.
+- Tags & Notes: in the "Provider Tags…" field no tag can be selected, because it is obtained automatically from the subsystem the resource belongs to; the "Add Movincloud Tag…" field allows selecting tags from a list or entering one manually; in the Notes field a text note can be entered.
+- Relations: where the related provider skus are shown.
 - Cost.
 - Relations Chart.
 
-![Sezione proprietà degli elementi SKU di catalogo](assets/images/extract/media/image184.png)
+![Properties section of the catalog SKU items](assets/images/extract/media/image184.png)
 
-![Sezione Tags & Note degli elementi SKU di catalogo](assets/images/extract/media/image185.png)
+![Tags & Notes section of the catalog SKU items](assets/images/extract/media/image185.png)
 
-![Sezione delle relazioni degli SKU di catalogo](assets/images/extract/media/image186.png)
+!!! info "Note"
+    The images that follow have not been updated: at the date of this revision no environment is available to take new screenshots.
 
-![Sezione Relations Chart delle risorse](assets/images/extract/media/image169.png)
+![Relations section of the catalog SKUs](assets/images/extract/media/image186.png)
 
-In the bottom right, click the "Close" button. The user will be redirected to the page containing the list of resources.
+![Relations Chart section of the resources](assets/images/extract/media/image169.png)
 
-###### Editing Catalog Relationships
+At the bottom right, click on the "Close" button. The user is redirected to the page with the resource list
 
-To modify an Movincloud resource, on the "Resources" page of Catalog, in the list of resources, click on the kebab menu for a resource and then click on "Edit".
+###### Editing the Catalog relations
 
-![Accesso alla risorsa in modalità edit](assets/images/extract/media/image170.png)
+To edit a SKU resource, in the Movincloud SKU page, in the resource list, click on the kebab menu of a resource and then on "Edit".
 
-After doing this, the user is on the resource page in edit mode. Unlike 'Show' mode, in 'Edit' mode, it is possible to modify the resource parameters.
+![Opening the resource in edit mode](assets/images/extract/media/image170.png)
 
-###### Deleting Catalog SKU Relationships
+After that, the user is inside the resource page in edit mode: unlike 'Show' mode, in 'Edit' mode the parameters of the resources can be changed
 
-To delete a catalog SKU resource, in the list of resources, click on the kebab menu for a resource and then click on "Delete".
-![Eliminazione di una risorsa SKU](assets/images/extract/media/image172.png)
+###### Deleting the catalog SKU relations
 
-Once done, a modal appears where it is necessary to click the "Remove" button to confirm the resource deletion.
+To delete a catalog SKU resource, in the resource list, click on the kebab menu of a resource and then on "Delete".
 
-![Conferma eliminazione della risorsa](assets/images/extract/media/image173.png)
+![Deleting a SKU resource](assets/images/extract/media/image172.png)
 
-#### Scheduled Import of Catalog Items
+A modal then appears, where the "Remove" button must be clicked to confirm the deletion of the resource.
 
-Manually entering catalog resources is a very long and costly operation. To simplify this, the user is given the possibility to insert an "Excel" file containing data that will then be automatically imported on the day indicated as "Start validity".
+![Confirming the deletion of the resource](assets/images/extract/media/image173.png)
 
-##### New Import
 
-To insert a new price list, it is necessary to click the "hamburger menu" available in the upper right corner of the catalog resources page and select "Import Catalogue".
+### Managing provider catalog items
 
-![Accesso all "Importazione pianificata del catalogo"](assets/images/extract/media/image187.png)
-
-After clicking the button, a modal will open, containing two buttons:
-
-- "Resources": clicking this button indicates to the system that the inserted price list will contain resources.
-- "SKUs": clicking this button indicates to the system that the inserted price list will contain SKU items.
-
-Once the resource type to be created is selected, the page updates to show all mandatory parameters.
-
-![Scelta della tipologia di catalogo](assets/images/extract/media/image188.png)
-
-Two parameters are present in the modal:
-
-- Provider: Select the provider related to the price list that will be inserted.
-- Valid From: It is possible to indicate a start validity date for the price list. On the day indicated in this variable, the system will automatically update the catalog resources to conform to the new price list.
-
-![Campi obbligatori per l'importazione](assets/images/extract/media/image189.png)
-
-Furthermore, below the parameters, there are two sections for file upload. Clicking on the first square on the left will allow selecting an "XLS" file containing all the resources to be mapped.
-Clicking on the second square will allow inserting a mapping file, following the information shown in the "Help" section indicated with a "Question Mark" icon. Clicking on it will open a box, below the upload sections, containing all the information related to the mapping file to be inserted.
-
-![Messaggio di aiuto per il file di Mapping](assets/images/extract/media/image190.png)
-
-After entering all parameters, it will be possible to click the save button at the bottom, and we will be redirected to the imported catalogs management page, where it will be possible to monitor their insertion.
-
-##### Import Management
-
-To insert a new price list, it is necessary to click the "hamburger menu" available in the upper right corner of the catalog resources page and select "Imported Catalogues".
-
-![Accesso ai cataloghi importati](assets/images/extract/media/image191.png)
-
-The user will then be redirected to the page containing all previously imported catalogs. On this page, for each row, which corresponds to an Upload, it is possible to delete the file by clicking the "Three dots" button corresponding to the row and clicking "Delete" to remove it.
-
-Catalogs can have 3 different states:
-
-- Deleted: indicates that the file has been replaced with a subsequent version.
-- Success: indicated with a green icon, indicates that the catalog is ready and will be used starting from the indicated day.
-- In progress: indicated with a yellow icon, indicates that the system is checking the validity of the entered information.
-
-On this page, we can also note that uploads made with the same file are saved using versions, so when an already existing catalog is inserted, it will be overwritten with a higher version, and previous versions will be deactivated.
-
-![Lista dei cataloghi importati](assets/images/extract/media/image192.png)
-
-Clicking on a "Success" row in the table will open a modal. Inside, we can view a summary that contains, in addition to basic information, the number of elements, called "rows", that were found in the Excel file.
-
-The rows available in the file can have 3 different states:
-
-- Associated Rows: indicates that the system is able to both create the resource and associate it with a provider catalog size, allowing its use during provisioning.
-- Success Rows: indicates that the system is able to create the resource but cannot establish a relationship with a provider resource.
-- Failed Rows: indicates that the system cannot insert the resource.
-
-![Dettagli dell' importazione](assets/images/extract/media/image193.png)
-
-At the bottom, we can click the "More Details" button to view the details of the Excel file rows that were discarded by the system. Clicking on one of them allows us to view the row number, the name indicated in the file, and the error that prevented its insertion.
-
-![Dettagli delle righe dell' importazione](assets/images/extract/media/image194.png)
-
-![Dettaglio dell' errore](assets/images/extract/media/image195.png)
-
-### Provider Catalog Item Management
-
-Within the Catalog Module, it is possible to view the list and details of the "sizes" available on the various providers configured on the Movincloud for both individual resources (VM, STORAGE, NETWORK, SECURITY) and resource groups "SKU".
+Inside the Catalog module it is possible to see the list and the details of the "sizes" available on the various providers configured in Movincloud, both for the single resources (VM, STORAGE, NETWORK, K8S, SECURITY) and for the "SKU" resource groups.
 
 #### Resources
 
-To view the list of resources available for a provider, select the "Cloud resources" menu (in red in the image) at the top and select one of the available providers (in yellow in the image). The functionalities available on the pages of the different providers are identical.
+To see the list of resources available for a provider, in the left side menu under "Catalog" open the entry that groups the provider catalogs ("Cloud Resources") and select one of the available providers; the features available in the pages of the different providers are identical.
 
-![Risorse del catalogo dei providers](assets/images/extract/media/image196.png)
+![Resources of the provider catalog](assets/images/extract/media/image196.png)
 
-##### Export of Provider Sizes
+In these pages too, at the top right, the "Distribution" button shows or hides the two charts that summarise the distribution of the resources.
 
-To export the list of Catalog resources displayed on the page, in the upper right corner, click on the hamburger menu, and then click on "Export".
+##### Exporting the provider sizes
 
-The operator will have the option to export the list of results in .csv and/or .json format.
+To export the list of catalog resources shown in the page, at the top right click on the "Export" button and choose the format.
 
-![Esportazione dei risultati](assets/images/extract/media/image197.png)
+The operator can export the result list in .csv and/or .json format.
 
-##### Forced Catalog and Cost Update Functionality
+![Exporting the results](assets/images/extract/media/image197.png)
 
-It is possible to force the system so that, after a few minutes, all "sizes" and their associated costs are automatically updated. To do this, click on the hamburger menu in the upper right corner, and then click on "Force Sync".
+##### Forced update of the catalog and of the costs
 
-![Funzionalità Force Sync](assets/images/extract/media/image198.png)
+The system can be forced to update automatically, after a few minutes, all the "sizes" and their associated costs; to do so, click on the "Force Sync" button at the top right.
 
-##### Resource Filters
+![The Force Sync feature](assets/images/extract/media/image198.png)
 
-The user is given the possibility to filter the displayed resource lists. At the top of the page, there is a filter section. The available filters are:
+##### Resource filters
 
-- "search": allows searching for resources with free text.
-- "search by type": allows searching for resources of a specific type only.
-- "search by tags" allows searching for all resources containing a specific tag.
+The user can filter the resource lists shown in the page: the free text search field is always available while the other filters are opened with the "Filters" button. The available filters are:
 
-After entering one or more filters, click the "magnifying glass" button to perform the search.
+- the search field: allows searching the resources with free text.
+- "Select type": allows searching the resources of one specific type only.
+- "Select Tag": allows searching all the resources that carry a specific tag.
 
-![Filtri del Catalogo](assets/images/extract/media/image199.png)
+After setting one or more filters, click the "Search" button to run the search; next to it there is the button that clears the filters.
 
-##### Resource Summary View
+![Catalog filters](assets/images/extract/media/image199.png)
 
-To view a preview of a resource, click on the record of interest for a resource. A modal will appear showing the general information of the identified resource, including: System, Name, Size, Update Date, RAM, and CPU as shown in the following image.
+##### Viewing the resource summary
 
-![Dettaglio rapido delle risorse di catalogo](assets/images/extract/media/image200.png)
+To see the preview of a resource, click on the record of interest: a modal appears with the general information about the resource, including: System, Name, Size, Update date, RAM and CPU, as shown in the following image.
 
-##### Viewing Resource Details
+![Quick detail of the catalog resources](assets/images/extract/media/image200.png)
 
-To view the data of a resource, click on the kebab menu for a resource and then click on "Show". After
+##### Viewing the resource details
 
-![Accesso alla risorsa in modalità view](assets/images/extract/media/image201.png)
+To view the data of a resource, click on the kebab menu of the resource and then on "Show".
 
-doing this, the user is on the resource page in view mode, where they can see the data but cannot modify it.
-![Dettaglio Risorsa dal Modulo Catalog](assets/images/extract/media/image202.png)
+![Opening the resource in view mode](assets/images/extract/media/image201.png)
 
-The detail of a resource is divided into various sections:
+After that, the user is inside the resource page in view mode, where the data can be read but not changed
 
-- Details
+![Resource detail from the Catalog module](assets/images/extract/media/image202.png)
+
+At the top the resource summary is shown (system, name, size and update date); below, the detail is split into the sections:
+
 - Properties
 - Tags & Notes
-- Cost
+- Costs
+- Relations Chart, when the resource is associated with a Movincloud catalog resource
 
-In the Cost section, it is possible to sequentially select the Region, Zone, and Cost type to obtain a preview of the costs related to the selected resource.
+In the "Costs" section, under "Cost preview", the Region can be selected first and then the price to apply, in order to get a preview of the costs of the selected resource; if the provider exposes zones for that region, the Zone is asked as well between the two steps. When no prices are available for the chosen region, a message points it out.
 
-![Sezione costi della risorsa](assets/images/extract/media/image203.png)
+![Cost section of the resource](assets/images/extract/media/image203.png)
 
-In the bottom right, click the "Close" button to return to the list.
+At the bottom right, click on the "Close" button to go back to the list.
 
-#### “On-Premise” Resources
+#### "On-Premise" resources
 
-The management of resource catalogs in on-premise systems varies significantly, being specific to each system. In some cases, the catalog functionality is absent, while in others, it is available but does not allow automatic retrieval of resources.
+Resource catalog management in on-premise systems varies significantly and is specific to each system. In some cases the catalog feature is missing, while in others it is available but does not allow the automatic collection of the resources.
 
-The user is given the possibility to define a personalized "Cloud" catalog directly in the Movincloud. In this way, it will then be possible to add the created resources to the relationships of "Movincloud Catalog" resources.
+The user can define a custom "Cloud" catalog directly in Movincloud; the resources created this way can then be added to the relations of the "Movincloud catalog" resources.
 
-To do this, it is first necessary to access the catalog resources tab of an on-premise provider. Specifically, we take "VMWare" as an example by selecting "VMWare" in the "Cloud resources" menu of the catalog module.
+To do so, the catalog resource page of an on-premise provider must be opened first; as an example "VMWare" is used here, selecting the "VMWare" entry in the group of the provider catalogs; the entries actually offered depend on the providers configured in the environment
 
-![Accesso al catalogo On-premise](assets/images/extract/media/image204.png)
+![Accessing the On-premise catalog](assets/images/extract/media/image204.png)
 
-On the page, in the upper right, above the filter bar, we find a contextual menu. Click on the "Three lines" icon and select "Add catalog resource". In this way, we will be redirected to the provider-specific page for creating the catalog resource.
+Inside the page, at the top right above the filter bar, click on the "Add Catalog Resource" button: this leads to the provider specific page used to create the catalog resource.
 
-![Creazione nuova risorsa](assets/images/extract/media/image205.png)
+![Creating a new resource](assets/images/extract/media/image205.png)
 
-At this point, the user is on the page where they can select the type of resource to create.
+At this point the user is inside the page where the type of resource to create can be selected.
 
-![Selezione del tipo di risorsa da creare](assets/images/extract/media/image156.png)
+![Selecting the type of resource to create](assets/images/extract/media/image156.png)
 
-From the dropdown menu, select the type of resource to create. Then, click the "Next" button. You will be on the resource compilation page.
+From the dropdown select the type of resource to create (VM, STORAGE, NETWORK, K8S or SECURITY). Then click on the "Next" button: the second step lists the taxonomies available for the chosen type, with name, description and version. Selecting one with the arrow on the right leads to the resource form; if only one taxonomy exists for the chosen type, the step is skipped automatically.
 
-![Esempio di form per la creazione di una risorsa](assets/images/extract/media/image157.png)
+![Example of the form used to create a resource](assets/images/extract/media/image157.png)
 
-On this page, after opening the available sections, enter all necessary parameters. In the "Cost" section at the bottom, it will be possible to add a customized price to associate with the resource. To do this, you need to select the billing interval (hourly, daily, weekly, monthly) and enter the cost related to the selected period on the right.
+Inside this page, after opening the available sections, enter all the required parameters; in the "Cost" section below, a custom price can be associated with the resource. To do so, select the billing interval (hourly, daily, weekly, monthly) and enter on the right the cost for the selected period.
 
-![Sezione costi delle risorse](assets/images/extract/media/image160.png)
+![Cost section of the resources](assets/images/extract/media/image160.png)
 
-#### Cloud SKU
+#### Provider SKUs
 
-To view the list of SKUs available for a provider, select the "Cloud SKU" menu (in red in the image) at the top and select one of the available providers (in yellow in the image). The functionalities available on the pages of the different providers are identical.
+To see the list of skus available for a provider, in the left side menu under "Catalog" open the entry that groups the provider SKUs ("CSP SKUs" or "Cloud SKUs" depending on the environment) and select one of the available providers; the features available in the pages of the different providers are identical. Provider SKU catalogs are available for Azure, Google and Oracle.
 
-![Risorse del catalogo dei providers](assets/images/extract/media/image206.png)
+![Resources of the provider catalog](assets/images/extract/media/image206.png)
 
-##### Export of Available Provider Sizes
+##### Exporting the available provider sizes
 
-To export the list of Catalog resources displayed on the page, in the upper right corner, click on the hamburger menu, and then click on "Export".
+To export the list of catalog resources shown in the page, at the top right click on the hamburger menu and then on "Export".
 
-The operator will have the option to export the list of results in .csv and/or .json format.
+The operator can export the result list in .csv and/or .json format.
 
-![Esportazione dei risultati](assets/images/extract/media/image197.png)
+![Exporting the results](assets/images/extract/media/image197.png)
 
-##### Forced Catalog Update Functionality
+##### Filters of the resources shown
 
-It is possible to force the system so that, after a few minutes, all "sizes" and their associated costs are automatically updated. To do this, click on the hamburger menu in the upper right corner, and then click on "Force Sync".
+The user can filter the resource lists shown in the page: the free text search field is always available while the other filters are opened with the "Filters" button. The available filters are:
 
-![Funzionalità Force Sync](assets/images/extract/media/image198.png)
+- the search field: allows searching the resources with free text.
+- "Select Service Name": allows searching the resources of one single service type.
+- "Select Tag": allows searching all the resources that carry a specific tag.
 
-##### Filters for Displayed Resources
+After setting one or more filters, click the "Search" button to run the search; next to it there is the button that clears the filters.
 
-The user is given the possibility to filter the displayed resource lists. At the top of the page, there is a filter section. The available filters are:
+![Catalog filters](assets/images/extract/media/image207.png)
 
-- "search": allows searching for resources with free text.
-- "search by Service name": allows searching for resources related to a specific service type only.
-- "search by tags" allows searching for all resources containing a specific tag. After entering one or more filters, click the "magnifying glass" button to perform the search.
+##### Viewing the catalog resource summary
 
-![Filtri del Catalogo](assets/images/extract/media/image207.png)
+To see the preview of a resource, click on the record of interest: a modal appears with the general information about the resource, including: System, Name, Size, Update date, service name
 
-##### Catalog Resource Summary View
+![Quick detail of the catalog resources](assets/images/extract/media/image208.png)
 
-To view a preview of a resource, click on the record of interest for a resource. A modal will appear showing the general information of the identified resource, including: System, Name, Size, Update Date, service name.
+##### Viewing the resource details in the catalog
 
-![Dettaglio rapido delle risorse di catalogo](assets/images/extract/media/image208.png)
+To view the data of a resource, click on the kebab menu of the resource and then on "Show". After that, the user is inside the resource page in view mode, where the data can be read but not changed
 
-##### Viewing Resource Details in the Catalog
+![Opening the resource in view mode](assets/images/extract/media/image201.png)
 
-To view the data of a resource, click on the kebab menu for a resource and then click on "Show". After doing this, the user is on the resource page in view mode, where they can see the data but cannot modify it.
+![Resource detail from the Catalog module](assets/images/extract/media/image209.png)
 
-![Accesso alla risorsa in modalità view](assets/images/extract/media/image201.png)
+At the top the resource summary is shown (system, name, size and update date); below, the detail is split into the sections:
 
-![Dettaglio Risorsa dal Modulo Catalog](assets/images/extract/media/image209.png).
-
-The detail of a resource is divided into various sections:
-
-- Details
 - Properties
 - Tags & Notes
-- Cost
+- Costs
+- Relations Chart, when the resource is associated with a Movincloud catalog resource
 
-In the Cost section, it is possible to sequentially select the Region, Zone, and Cost type to obtain a preview of the costs related to the selected resource.
+In the "Costs" section, under "Cost preview", the Region can be selected first and then the price to apply, in order to get a preview of the costs of the selected resource; if the provider exposes zones for that region, the Zone is asked as well between the two steps. When no prices are available for the chosen region, a message points it out.
 
-![Sezione costi della risorsa](assets/images/extract/media/image203.png)
+![Cost section of the resource](assets/images/extract/media/image203.png)
 
-In the bottom right, click the "Close" button to return to the list.
+At the bottom right, click on the "Close" button to go back to the list.
 
-### “Services and Blueprints” Item Management
+### Managing "Services and Blueprints"
 
 #### Services
 
-To access the "Services" functionality, click on the bento button in the upper left corner and then click on "Catalog".
+To reach the "Services" feature, in the left side menu click on "Catalog" and then on the "Services" entry.
 
-![Accesso ai "Services"](assets/images/extract/media/image210.png)
+![Accessing the "Services"](assets/images/extract/media/image210.png)
 
-From the "Movincloud" page, click on the tab that depicts three joined squares, 'Services', located above the breadcrumb path. After doing this, you will be on the 'Services' page, where a list of components called "Card" is displayed.
+The "Services" page shows a list of components called "Cards".
 
-Each card refers to a specific type of service. Since there are many services, the system paginates them. At the bottom, we can use the "Item for page" field to display more results or use the arrows to navigate through the lists of services.
+Each card refers to a specific service type.
 
-![Pagina dei servizi](assets/images/extract/media/image211.png)
+![The services page](assets/images/extract/media/image211.png)
 
-##### “Services” Page Filters
+##### Filters of the "Services" page
 
-To facilitate the user in searching for a specific service, a side filter section has been added to the page. Inside, we can find three combinable filters:
+To help the user find a specific service, a filter bar has been added above the cards; it contains three filters that can be combined:
 
-- "Filter by Text": by entering text in this field, the list of services will be updated to show services that include the entered text in their title or description (orange in the image).
-- "Categories": it is possible to filter the list by one or more service categories. The category is manually entered during the service creation phase (green in the image).
-- "Tags": it is possible to select one or more tags to display only services that have been configured with that tag (red in the image).
+- the "Search a service…" field: entering a text in this field updates the service list to show the services whose title or description contains the text (orange in the image).
+- "Categories": the list can be filtered by one or more service categories; the category is entered manually when the service is created (green in the image).
+- "Tags": one or more tags can be selected to show only the services configured with that tag (red in the image).
 
-By using the filters in combination, it will be possible to display only the services that satisfy all specified conditions. In other words, the query will return only the services that match all set criteria.
+Using the filters together, only the services that satisfy all the given conditions are shown. In other words, the query returns only the services that match all the criteria that have been set.
 
-![Filtri disponibili](assets/images/extract/media/image212.png)
+![Available filters](assets/images/extract/media/image212.png)
 
 ##### Creating Services
 
-From the "Services" page, the user can create a Service by accessing the appropriate section as shown in the figure.
+From the "Services" page, at the top right, click on the "Add Service" button to create a new service.
 
-![Accesso al form di creazione del Service](assets/images/extract/media/image213.png)
+![Accessing the Service creation form](assets/images/extract/media/image213.png)
 
-On the creation page, it is necessary to select a service type using the "Service Type" field to display its mandatory parameters.
+Inside the creation page a service type must be selected with the "Service Type" field in order to see its mandatory parameters
 
-![Selezione della tipologia di servizio](assets/images/extract/media/image214.png)
+![Selecting the service type](assets/images/extract/media/image214.png)
 
-In the following paragraphs, we will analyze the individual service types in detail.
+The single service types are analysed in detail in the next paragraphs.
 
-###### “Standard” Services
+###### "Standard" services
 
-The first type of services available for the Movincloud are "Standard" services. These services are natively integrated into the system, and their operation cannot be modified by the user.
+The first service type available in Movincloud are the "Standard" services; these services are natively integrated in the system and their behaviour cannot be changed by the user.
 
-List of services offered:
+List of the services offered:
 
 - CosmosDb Cassandra SQL
 - CosmosDb Core SQL
@@ -584,318 +532,407 @@ List of services offered:
 - Redis DB 7.0 on Ubuntu 20.04 LTS
 - Redis DB 7.0 on Ubuntu 22.04 LTS
 
-To insert a new service, it is necessary to fill in all fields in the properties section, specifically:
+!!! info "Type no longer offered on creation"
 
-- "Categories": enter free text in the field and select an already configured category from the dropdown, or it is possible to add a new category by clicking the "+" button in the dropdown (orange in the page).
-- "Name": the name of the service that will be displayed on the corresponding card.
-- "Description": the description of the service that will be shown on the relative card.
-- "Upload File": by clicking this control, it will be possible to select an "image" type file from your PC that will be displayed on the service card.
-- "Related Software": in this section, you can select one or more "Standard" software that will then be used during provisioning.
+    The "Service Type" field no longer offers the "Standard Service" type: the standard services already in the catalog remain usable and editable, while new services must be created with one of the types described in the following paragraphs.
 
-![Aggiunta nuova categoria](assets/images/extract/media/image215.png)
+The fields of the properties section of these services are:
 
-Once all data has been entered, the service can be saved using the "save" button in the bottom right. A confirmation modal will be displayed, and the user will be redirected to the list of available services.
+- "Categories": enter a free text in the field and select an already configured category from the dropdown, or add a new category by clicking the "+" button in the dropdown (orange in the page).
+- "Name": the name of the service that will be shown in the matching card.
+- "Description": the description of the service that will be shown in the matching card.
+- "Upload File": clicking this control, an "image" file can be selected from the user's PC and will be shown in the card of the service.
+- "Related Software": in this section one or more "Standard" software items can be selected, to be used later during provisioning.
 
-###### “Custom” Services
+![Adding a new category](assets/images/extract/media/image215.png)
 
-The user is given the possibility to define "Custom" services by uploading a zip file containing all the necessary files for execution.
+Once all the data has been entered, at the bottom right "Save draft", which saves the version as a draft, and "Save and publish", which publishes it making it usable for provisioning, are available; after saving, the user is redirected to the list of the available services.
 
-In this specific case, the Movincloud system is only used to save the service and launch its execution, so it is not possible to check the correctness of the process, which will have to be managed by the user.
+###### "IaC" services
 
-all are orchestrators, but with different functionalities and purposes:
+The user can define "IaC" services by uploading a zip file containing all the files needed for the execution.
+
+In this specific case the Movincloud system is only used to store the service and to launch its execution through the IaC Engine, so the correctness of the process cannot be checked and must be handled by the user.
+
+Choosing the "IaC service" type, a second field is offered, "IaC tool", with the tool to use: Terraform, Ansible, Bicep, Kubernetes and Helm. The first four are described below, while Helm has a dedicated paragraph because it requires its own parameters.
 
 **1. Ansible:**
 
-- **Server and application orchestration:** Ansible automates the configuration and management of servers and applications across different platforms.
+- **Server and application orchestration:** Ansible automates the configuration and the management of servers and applications on different platforms.
 
-- **Executes YAML playbooks:** Ansible uses YAML playbooks to define instructions to be executed on servers.
+- **Runs YAML playbooks:** Ansible uses YAML playbooks to define the instructions to run on the servers.
 
-- **Does not require an agent:** Ansible is agentless; it does not require software installation on the servers to be managed.
+- **Requires no agent:** Ansible is agentLess, it does not require installing software on the servers to manage.
 
 **2. Bicep:**
 
-- **DSL language for Azure:** Bicep is an Azure-specific DSL that facilitates defining infrastructure as code.
+- **DSL language for Azure:** Bicep is an Azure specific DSL that makes it easier to define infrastructure as code.
 
-- **Creates ARM templates:** Bicep translates files into ARM (Azure Resource Manager) templates that Azure uses to create resources.
+- **Creates ARM templates:** Bicep translates the files into ARM (Azure Resource Manager) templates that Azure uses to create the resources.
 
 - **Integrates with Azure DevOps:** Bicep integrates with Azure DevOps for lifecycle management.
 
 **3. Kubernetes:**
 
-- **Container orchestration:** Kubernetes is the leading platform for large-scale container orchestration.
+- **Container orchestration:** Kubernetes is the leading platform for container orchestration at scale.
 
-- **Automates deployment and management:** Kubernetes automates the deployment, scaling, and management of containers in clusters.
+- **Automates deployment and management:** Kubernetes automates the deployment, the scaling and the management of containers in clusters.
 
-- **Offers an ecosystem of tools:** Kubernetes offers a rich ecosystem of tools and libraries for container management.
+- **Offers a tool ecosystem:** Kubernetes offers a rich ecosystem of tools and libraries for container management.
 
 **4. Terraform:**
 
-- **Infrastructure as Code:** Terraform is an open-source tool for managing infrastructure as code.
+- **Infrastructure as Code:** Terraform is an open source tool for managing infrastructure as code.
 
-- **Defines infrastructure in HCL files:** Terraform uses HCL configuration files to define the desired infrastructure.
+- **Defines the infrastructure in HCL files:** Terraform uses HCL configuration files to define the desired infrastructure.
 
-- **Supports different providers:** Terraform supports a wide range of cloud and on-premise providers.
+- **Supports several providers:** Terraform supports a wide range of cloud and on-premise providers.
 
-**In summary:**
+**In short:**
 
-- **Ansible:** Ideal for automating server and application configuration.
+- **Ansible:** ideal for automating the configuration of servers and applications.
 
-- **Bicep:** Great for defining infrastructure on Azure in a readable way.
+- **Bicep:** great for defining infrastructure on Azure in a readable way.
 
-- **Kubernetes:** Powerful tool for large-scale container orchestration.
+- **Kubernetes:** powerful tool for container orchestration at scale.
 
-- **Terraform:** Flexible for managing infrastructure across multiple cloud providers or on-premise.
+- **Terraform:** flexible for managing infrastructure on several cloud providers or on-premise
 
-In the configuration of "Custom" services, we can identify a common section composed of the initial parameters:
+Every service starts with a version number, offered in the "Version" field at the top of the page.
 
-- "Categories": enter free text in the field and select an already configured category from the dropdown, or it is possible to add a new category by clicking the "+" button in the dropdown.
-- "Name": the name of the service that will be displayed on the corresponding card.
-- "Description": the description of the service that will be shown on the relative card.
+In the configuration of the "IaC" services a common section can be found, present in the other types as well, made of the parameters:
 
-![Parametri generali dei "Custom Services"](assets/images/extract/media/image216.png)
+- "Categories": enter a free text in the field and select an already configured category from the dropdown, or add a new category by clicking the "+" button in the dropdown.
+- "Name": the name of the service that will be shown in the matching card.
+- "Description": the description of the service that will be shown in the matching card.
+- "Tags": one or more tags the service can then be filtered by in the "Services" page.
+- "Release notes": free text describing what changes in this version of the service.
 
-Subsequently, it is necessary to choose the type of "orchestrator" to use and insert the corresponding ".zip" file in the "Upload File" section. The specifications for each type are indicated below:
+![General parameters of the "IaC services"](assets/images/extract/media/image216.png)
 
-| **Script type** | **Mandatory .zip file content** |
+After choosing the tool in the "IaC tool" field, the matching ".zip" file must be uploaded in the "Upload File" section; the specifications for each type are listed below:
+
+| **Script type** | **Mandatory content of the .zip file** |
 |----|----|
-| Ansible | Instance.yaml - Vars.yaml |
-| Bicep | Main.bicep - Main.parameters.json |
-| Kubernetes | Only .YAML files |
-| Terraform | Main.tf - Variable.tf - Provider.tf |
+| Ansible              | Instance.yaml - Vars.yaml                |
+| Bicep                | Main.bicep - Main.parameters.json        |
+| Kubernetes           | Only .YAML files                         |
+| Terraform            | Main.tf - Variable.tf - Provider.tf      |
 
-In addition to the files described in the table, it is possible to add a ".png / .jpg / .img" file to the zip that will then be used as the image for the corresponding Card.
+Besides the files described in the table, a ".png / .jpg / .img" file can be added to the zip and will then be used as the image of the matching Card
 
-![Selezione della tipologia di Orchestratore](assets/images/extract/media/image217.png)
+![Selecting the type](assets/images/extract/media/image217.png)
 
-Once all data has been entered, the service can be saved using the "save" button in the bottom right. A confirmation modal will be displayed, and the user will be redirected to the list of available services.
+Once all the data has been entered, at the bottom right "Save draft", which saves the version as a draft, and "Save and publish", which publishes it making it usable for provisioning, are available; after saving, the user is redirected to the list of the available services
 
-###### “Azure Pipeline” Services
+###### "azure pipeline" services
 
-The user is given the possibility to define "Azure Pipeline" services. This type of service allows the Movincloud to invoke the execution of a remote DEVOPS pipeline usable through the provisioning functionality.
+The user can define "Azure Pipeline" services. This service type allows Movincloud to invoke the execution of a remote DEVOPS pipeline, usable through the provisioning feature
 
-In the configuration of "Azure Pipeline" services, we can identify a general section composed of the parameters:
+In the configuration of the "Azure Pipeline" services a general section can be found, made of the parameters:
 
-- "Categories": enter free text in the field and select an already configured category from the dropdown, or it is possible to add
-  a new category by clicking the "+" button in the dropdown. "Name": the name of the service that will be displayed on the corresponding card.
-- "Description": the description of the service that will be shown on the relative card.
+- "Categories": enter a free text in the field and select an already configured category from the dropdown, or add a new category by clicking the "+" button in the dropdown.
+- "Name": the name of the service that will be shown in the matching card.
+- "Description": the description of the service that will be shown in the matching card.
 
-![Parametri generali "Azure pipeline service"](assets/images/extract/media/image218.png)
+![General parameters of the "Azure pipeline service"](assets/images/extract/media/image218.png)
 
-Also for this service, it will be possible, through the "Upload File" field, to insert a ".zip" file that contains a ".png / .jpg / .img" file within the zip, which will then be used as the image for the corresponding Card.
+For this service too, through the "upload File" field, a ".zip" file can be uploaded containing a ".png / .jpg / .img" file that will then be used as the image of the matching Card.
 
-Subsequently, it will be necessary to fill in the specific parameters of the service, in particular, it will be necessary to insert:
+Then the specific parameters of the service must be filled in; in particular:
 
-- "Organization": the name of the DevOps organization where the pipeline resides.
-- "Project": the name of the DevOps project where the pipeline resides.
-- "PAT": the private personal access token generated from the "Azure DevOps" portal. Once these fields are filled, it is possible to click the "Test" button to verify the entered parameters.
+- "Organization": the name of the DevOps organization where the pipeline is.
+- "Project": the name of the DevOps project where the pipeline is.
+- "PAT": the private personal access token generated from the "Azure DevOps" portal.
 
-If the entered data is not valid, various error messages will be displayed indicating which parameter is incorrect (e.g., "Specified Organization is not valid.") and the button will turn red with "KO" written. When all parameters are correct, the button will turn green with "OK" written.
+Once these fields have been filled in, the "Test" button can be clicked to check the entered parameters.
 
-![Parametri specifici delle Pipeline](assets/images/extract/media/image219.png)
+If the entered data is not valid, several error messages are shown pointing out which parameter is wrong (for example: "Specified Organization is not valid.") and the button turns red and reads "FAIL"; when all the parameters are correct the button turns green and reads "OK".
 
-After successfully performing the test, it will be possible to select the pipeline to execute using the "Select Pipeline" field and clicking on an available option.
+![Specific parameters of the Pipelines](assets/images/extract/media/image219.png)
 
-![Selezione della pipeline](assets/images/extract/media/image220.png)
+Once the test has been passed, the pipeline to run can be selected with the "Select Pipeline" field, clicking on one of the available options.
 
-Once all data has been entered, the service can be saved using the "save" button in the bottom right. A confirmation modal will be displayed, and the user will be redirected to the list of available services.
+!!! info "Note"
+    The images that follow have not been updated: at the date of this revision no environment is available to take new screenshots.
 
-###### “HELM” Services
+![Selecting the pipeline](assets/images/extract/media/image220.png)
 
-We can also configure "HELM" type services within the Movincloud. For the configuration of these services, it is necessary to enter these parameters:
+Once all the data has been entered, at the bottom right "Save draft", which saves the version as a draft, and "Save and publish", which publishes it making it usable for provisioning, are available; after saving, the user is redirected to the list of the available services
 
-- "Categories": enter free text in the field and select an already configured category from the dropdown, or it is possible to add a new category by clicking the "+" button in the dropdown.
+###### "HELM" services
+
+"HELM" services can be configured in Movincloud as well, by selecting the "IaC service" type and, in the "IaC tool" field, the "Helm" tool. With the "Chart source" field the origin of the chart is chosen: "Helm repository or OCI reference", giving its repository in the fields that follow, or "Uploaded file (.tgz or .zip)", uploading the chart together with the service; in this second case the file must contain Chart.yaml, at the top level or inside a single folder, and must not exceed 10 MB.
+
+To configure these services the following parameters must be entered:
+
+- "Categories": enter a free text in the field and select an already configured category from the dropdown, or add a new category by clicking the "+" button in the dropdown.
 - "Chart name": the actual name of the HELM CHART that will be used.
-- "Chart repository": the URL relative to the repository containing the HELM CHART to be used.
-- "Repository username": if the repository indicated above is private, it will be necessary to provide a username to access the repository.
-- "Repository password": if the repository indicated above is private, it will be necessary to provide the password for the user indicated above.
-- "Chart version": indicates which version of the chart to use.
-- "Cluster": indicates which cluster to install the application on.
-- "Description": the description of the service that will be shown on the corresponding card.
-- "Image": in this section, it is possible to insert a .png file that will be used as the service image on the interface.
-- "Immutable": Selecting this flag during provisioning will prevent modification of settings, and the service will be automatically configured based on.
-- "Namespace": enter the name for the namespace where the deployment should occur.
-- "Name": the name of the service that will be displayed on the corresponding card.
-- "Configurations": in this section, it is possible to upload the values.yaml file that will be used for provisioning.
+- "Chart repository": the URL of the repository that contains the HELM CHART to use.
+- "Repository username": if the repository above is private, a username must be given to access the repository.
+- "Repository password": if the repository above is private, the password of the user given above must be entered.
+- "Chart version": states which version of the chart to use.
+- "Cluster": states the cluster where the application is to be installed.
+- "Description": the description of the service that will be shown in the matching card.
+- "Image": in this section a .png file can be uploaded and will be used as the image of the service in the interface.
+- "Immutable": selecting this flag, the settings of the service cannot be changed during provisioning.
+- "Namespace": enter the name of the namespace to deploy into
+- "Name": the name of the service that will be shown in the matching card.
+- "Configuration (values.yaml)": in this section the values.yaml file to be used for provisioning can be uploaded.
+- "Values schema": optional, it is the JSON schema of the values; when it is given, the service parameters are offered as a guided form instead of a text editor when the service is ordered
 
-![Parametri generali dei "HELM Services"](assets/images/extract/media/image221.png)
+![General parameters of the "HELM Services"](assets/images/extract/media/image221.png)
 
-For these services, it is also possible to prevent any kind of service modification by selecting the "immutable" option and entering a namespace and a cluster in which to deploy the applications.
+For these services it is also possible to prevent any change to the service, by selecting the "immutable" entry and entering a namespace and a cluster where the applications are to be deployed
 
-![Parametro "immutabile"](assets/images/extract/media/20250605003.png)
+!["immutable" parameter](assets/images/extract/media/20250605003.png)
 
-Once all data has been entered, the service can be saved using the "save" button in the bottom right. A confirmation modal will be displayed, and the user will be redirected to the list of available services.
+Once all the data has been entered, at the bottom right "Save draft", which saves the version as a draft, and "Save and publish", which publishes it making it usable for provisioning, are available; after saving, the user is redirected to the list of the available services
+
+###### "GitOps (Argo CD)" services
+
+With the "GitOps (Argo CD)" type the service is not uploaded to the catalog as a package, but described by stating where the manifests to apply are: Argo CD then keeps the cluster aligned with the content of the repository.
+
+The parameters to enter are:
+
+- "Nome servizio" (service name) and "Descrizione" (description): the name and the description that will be shown in the card of the service.
+- "Repository Git": the address of the repository that contains the definition to apply.
+- "Percorso nel repository" (path in the repository): the folder, inside the repository, the manifests are read from.
+- "Branch, tag o commit": the reference to follow, "main" by default.
+- "Formato" (format): states how the definition is written, choosing between HELM, KUSTOMIZE and DIRECTORY.
+- "Parametri Helm predefiniti (JSON)" (default Helm parameters): optional, allows stating the values to pass to the chart.
+
+![Parameters of the GitOps (Argo CD) service](assets/images/extract/media/CA01.png)
+
+In the "Accesso al repository Git" (Git repository access) section the credentials used to read the repository are chosen: either "Repository pubblico senza credenziali" (public repository without credentials) or a connection already configured for the tenant. With the "Nuova connessione o rinnovo token" (new connection or token renewal) button the connection name, the Git username and the PAT are entered, while "Verifica accesso Git" (check Git access) checks that the credentials work.
+
+![Git repository access](assets/images/extract/media/CA02.png)
+
+!!! info "Where the token is stored"
+
+    The token is not stored among the parameters of the service but in Argo, and each service can use a different connection. Connections are managed per single tenant: if more than one tenant is selected in the portal, only one must be selected before creating or renewing them.
+
+###### "Managed Service"
+
+"Managed Services" are the services managed by the platform: they are not described with a parameter form but with a single YAML definition file, written in the editor available in the page.
+
+![Editor of a Managed Service definition](assets/images/extract/media/CA03.png)
+
+In the "Standard environment" section the allowed provider types and the preferred subsystem are stated: by giving it, whoever orders the service finds it already selected and skips the environment choice step.
+
+To avoid starting from an empty page, the "Use an example" button, which loads an example definition in the editor, and the "Load a published version" field, which loads one of the already published definitions again, can be used.
+
+The flow is the following:
+
+- Enter the YAML content of the definition in the editor and click "Validate and preview": until the definition passes the checks the service cannot be saved.
+- When the check succeeds, name, description, categories and card image are taken from the definition itself, and so is the version of the service.
+- With "Save and publish" the definition is installed in the cluster. During the publication the draft stays locked; if the publication does not complete, a button to retry it is available.
+
+![Publishing a Managed Service](assets/images/extract/media/CA04.png)
+
+##### Service versions
+
+Catalog services are versioned: every card shows the version number and the state of that version, which can be "Draft" (a draft that is not available yet), "Published" (published and usable for provisioning) or "Deprecated" (no longer offered for new deployments).
+
+![Version and state in the card of a service](assets/images/extract/media/CA05.png)
+
+In the service page the available buttons depend on the state of the open version.
+
+- "Save draft": saves the changes without making the version available.
+- "Save and publish": publishes the version, making it usable for provisioning.
+- "Create draft from this version": creates a new draft starting from the current version.
+- "Deprecate version": makes the version no longer available for new deployments, while the instances already created keep their own version.
+
+![Managing the versions of a service](assets/images/extract/media/CA06.png)
+
+!!! info "Published versions cannot be changed"
+
+    A published version is immutable: to change the configuration of a service a new version must be created starting from the existing one.
 
 ##### Editing and Deleting Services
 
-In addition to creating a Service, it is possible to view, modify, and delete it.
+Besides creating a Service, it can be edited and deleted with the two buttons at the bottom right of every card
 
-![Operazioni disponibili per i Services](assets/images/extract/media/image222.png)
+![Operations available for the Services](assets/images/extract/media/image222.png)
 
-- To modify the information of a "Service", click the "Edit" button within the card. Afterward, within the form, the user can modify the necessary data. After performing the edit operations, in the bottom right, click the "Submit" button. After doing this, the user is on the "Service" page.
+- To edit the information of a "Service", click on the pencil shaped button inside the card. Then, inside the form, the user can change the data needed and save with the buttons at the bottom right. After that, the user is inside the "Service" page.
 
-![Pagina di edit per un servizio](assets/images/extract/media/image223.png)
+![Edit page of a service](assets/images/extract/media/image223.png)
 
-- To delete a "Service", click on the kebab menu of said service and then click on "Delete". After doing this, a confirmation modal for service deletion appears. At this point, it is necessary to click the "Remove" button.
+- To delete a "Service", click on the bin shaped button inside the card. A modal then appears asking whether to delete only the selected version ("Delete this version") or the whole service with all its versions ("Delete the whole service").
 
-![ Eliminazione di un servizio](assets/images/extract/media/image224.png)
+![Deleting a service](assets/images/extract/media/image224.png)
 
-#### Blueprint Management
+#### Managing Blueprints
 
-To access the "Services" functionality, click on the bento button in the upper left corner and then click on "Catalog".
+To reach the "Blueprint" feature, in the left side menu click on "Catalog" and then on the "Blueprints" entry.
 
-![Accesso alle "Blueprint"](assets/images/extract/media/image210.png)
+![Accessing the "Blueprints"](assets/images/extract/media/CA07.png)
 
-From the "Movincloud" page, click on the tab that depicts three joined squares, 'Blueprint', located above the breadcrumb path. After doing this, you will be on the 'Blueprint' page, where the list of blueprints configured in the system is displayed.
+The blueprint page shows the list of the blueprints configured in the system.
 
-![Pagina delle Blueprint](assets/images/extract/media/image225.png)
+![The Blueprint page](assets/images/extract/media/image225.png)
 
 ##### Adding a new blueprint
 
-From the "Blueprint" page, the user can create a new blueprint by accessing the appropriate section as shown in the figure, by clicking the "hamburger menu" in the upper right corner and selecting "Add Blueprint".
+From the "Blueprint" page the user can create a new blueprint, reaching the dedicated section as shown in the figure, clicking the "hamburger menu" at the top right and selecting the "Add Blueprint" option.
 
-![Aggiunta nuova Blueprint](assets/images/extract/media/image226.png)
+![Adding a new Blueprint](assets/images/extract/media/image226.png)
 
-The user is redirected to step 1 of the "Blueprint" creation where all general information about the blueprint can be entered. After entering the data, click the "Save blueprint" button to save the blueprint draft. For details on the status, please refer to the next paragraph.
+The user is redirected to step 1 of the creation of a "Blueprint", where all the general information about the blueprint can be entered. After entering the data, click the "Save blueprint" button to save the draft of the blueprint; for the details about the status see the next paragraph.
+
+This step also contains the parameters that define on which systems the blueprint can be used:
+
+- "Supported provider types": the allowed provider types; leaving the field empty the blueprint can be used on any type.
+- "Subsystem": the subsystem to use, which is selected automatically during provisioning when it is still available.
 
 ![Blueprint step 1](assets/images/extract/media/image227.png)
 
-A confirmation modal for insertion will open. Once "yes" is clicked to continue, the user will see step 2 of blueprint creation.
+A confirmation modal opens; once "yes" has been clicked to continue, the user sees step 2 of the creation of a blueprint.
 
-Clicking "No" will cancel the draft insertion.
+Clicking "No" cancels the creation of the draft.
 
-![Blueprint conferma della bozza](assets/images/extract/media/image228.png)
+![Blueprint draft confirmation](assets/images/extract/media/image228.png)
 
-In step 2 of creating a Blueprint, it is necessary to click within the "Upload File" field and, using the Windows upload window, select the ".CSAR" file that contains the Blueprint.
+In step 2 of the creation of a Blueprint, click inside the "Upload File" field and, using the windows upload dialog, select the ".CSAR" file that contains the Blueprint.
 
-After selecting a file, click the "Upload" button in the bottom right to start the file validation process, following the list of statuses in the paragraph below.
+After selecting a file, click on the "Upload" button at the bottom right to start the validation process of the file, following the list of states described in the paragraph
 
-![Inserimento file](assets/images/extract/media/image229.png)
+![Uploading the file](assets/images/extract/media/image229.png)
 
-##### Blueprint Status
+##### Blueprint status
 
-Since "Blueprints" are complex objects that must be properly configured, a file validation system has been implemented to allow the use of only "Blueprint" services that are correctly configured.
+Since "Blueprints" are complex objects that must be configured properly, a validation system for the uploaded files has been added, so that only the correctly configured "Blueprint" services can be used.
 
-Specifically, there are 4 possible "STATUSES":
+There are 4 possible "STATUS" values, shown as coloured labels in the card of every blueprint:
 
-1. READY TO USE (green checkmark): indicates that the blueprint is configured correctly and can be used during "Provisioning".
-2. VERIFY (yellow circle): indicates that the Movincloud is validating the content of the Blueprint.
-3. FAILED (red "X"): indicates that the uploaded file is not valid and must be re-entered by the user after correction.
-4. DRAFT (orange): indicates that the "blueprint" has been created as a draft but does not contain the necessary CSAR file. Once the file is inserted, the blueprint will change to VERIFY status.
+1. Ready to use (green): states that the blueprint is configured correctly and can be used during "Provisioning".
+2. Validating (yellow): states that Movincloud is validating the content of the Blueprint; while the validation is running the list refreshes automatically every 30 seconds.
+3. Has error (red): states that the uploaded file is not valid and must be uploaded again by the user after correcting it.
+4. Draft (grey): states that the "blueprint" has been created as a draft but does not contain the required CSAR file; once the file has been uploaded the blueprint moves to the Validating status.
 
-![Status delle Blueprint](assets/images/extract/media/image230.png)
+![Blueprint status](assets/images/extract/media/image230.png)
 
-##### Viewing, Editing, and Deleting Blueprints
+##### Viewing, Editing and Deleting the Blueprints
 
-In the table of available blueprints, for each row, on the right, there is a contextual menu. Once opened, it contains three functionalities:
+Every card contains the button of the main feature and, in the arrow next to it, a menu with the other available features:
 
-The "View" functionality: allows viewing the details of the blueprint. Once clicked, the user will be redirected to the blueprint viewing page.
+the "Show" feature: allows viewing the details of the blueprint; once clicked, the user is redirected to the blueprint view page.
 
-- Properties: in this section, it is possible to modify the basic information of the blueprint (Figure 241).
-- Provisioning plan: in this section, there is the bpmn graph which provides a graphical representation of the "steps" foreseen by the "Blueprint" (Figure 242). This section contains three buttons to modify the plan: the first, shaped like a "folder", allows uploading a new BPMN file to the edit page; the second, "download", allows downloading the currently displayed bpmn file; the third, on the right, "Upload", overwrites the current bpmn file available for the blueprint.
-- Topology: The topology of a blueprint is the arrangement of components in a Kubernetes cluster. In this section, we can graphically visualize the system structure among different pods, services, and components (Figure 243).
-- Update Model: in this section, it is possible to upload the CSAR file. By making this modification, the Blueprint will return to the "VERIFY" state to validate its content (Figure 244).
+- Properties: in this section the basic information about the blueprint can be read.
+- Provisioning plan: this section contains the bpmn chart that gives a graphical representation of the "steps" defined by the "Blueprint".
+- Topology: the topology of a blueprint is the arrangement of the components in a Kubernetes cluster. In this section the structure of the system among the different pods, services and components can be seen graphically.
 
-![Sezioni della pagina Blueprint "view"](assets/images/extract/media/image231.png)
+!!! info "Draft blueprints"
 
-The "Edit" functionality allows viewing and modifying all blueprint parameters, including the related CSAR file. It contains the following sections:
+    For blueprints in "Draft" state the main feature is "Finish configuration", which leads back to the CSAR file upload step, and the "Edit" entry is not offered.
 
-- Properties: in this section, it is possible to modify the basic information of the blueprint.
-- Provisioning plan: in this section, there is the bpmn graph which provides a graphical representation of the "steps" foreseen by the "Blueprint". This section contains three buttons to modify the plan: the first, shaped like a "folder", allows uploading a new BPMN file to the edit page; the second, "download", allows downloading the currently displayed bpmn file; the third, on the right, "Upload", overwrites the current bpmn file available for the blueprint.
-- Topology: The topology of a blueprint is the arrangement of components in a Kubernetes cluster. In this section, we can graphically visualize the system structure among different pods, services, and components.
-- Update Model: in this section, it is possible to upload the CSAR file. By making this modification, the Blueprint will return to the "VERIFY" state to validate its content.
+![Sections of the Blueprint "view" page](assets/images/extract/media/image231.png)
 
-![Sezioni della pagina Blueprint "edit"](assets/images/extract/media/image234.png)
+The "Edit" feature allows viewing and changing all the parameters of the blueprint, including its CSAR file; it contains the following sections:
 
-![Sezione Plan di una Blueprint](assets/images/extract/media/image235.png)
+- Properties: in this section the basic information about the blueprint can be changed
+- Provisioning plan: this section contains the bpmn chart that gives a graphical representation of the "steps" defined by the "Blueprint". This section contains three buttons to change the plan: the first one, shaped like a folder, uploads a new BPMN file in the edit page; the second one, "download", downloads the bpmn file currently shown; the third one on the right, "Upload", overwrites the bpmn file currently available for the blueprint.
+- Topology: the topology of a blueprint is the arrangement of the components in a Kubernetes cluster. In this section the structure of the system among the different pods, services and components can be seen graphically.
+- Update Model: in this section, available in edit mode only, the CSAR file can be uploaded; making this change the Blueprint goes back to the "Validating" state so that its content can be validated.
 
-![Sezione Topology di una Blueprint](assets/images/extract/media/image233.png)
+![Sections of the Blueprint "edit" page](assets/images/extract/media/image232.png)
 
-![Sezione Model di una Blueprint](assets/images/extract/media/image236.png)
+![Plan section of a Blueprint](assets/images/extract/media/image233.png)
 
-The "Delete" functionality: allows permanently deleting the blueprint from the system. To do this, simply confirm the deletion by clicking the "Yes" button displayed in the deletion confirmation modal.
+![Topology section of a Blueprint](assets/images/extract/media/image234.png)
 
-![Eliminazione di una Blueprint](assets/images/extract/media/image237.png)
+![Model section of a Blueprint](assets/images/extract/media/image235.png)
 
-### Reporting Tools
+The "Delete" feature: allows deleting the blueprint from the system permanently. To do so, just confirm the deletion by clicking the "Yes" button shown in the deletion confirmation modal.
 
-The reporting functionality, specific to each feature, allows generating global reports of the information available for the various
-providers. Within the pages, the possibility will also be given to create files to facilitate information sharing.
+![Deleting a Blueprint](assets/images/extract/media/image236.png)
 
-To access the functionality, above the breadcrumb path, click on the "Reports" tab.
+### Reporting tools
 
-![Accesso al report di Catalogo](assets/images/extract/media/image141.png)
+The reporting feature, specific to each feature, allows generating global reports of the information available for the various
+providers; inside the pages it is also possible to create files to make sharing the information easier.
 
-#### Available Report Types
+To reach the feature, in the left side menu under "Catalog", click on the "Reports" entry
 
-**CATALOG Missing SKU** – List of provider SKUs not present in the Movincloud catalog price list, if applicable. Consequently, the customer price for missing SKUs will be given by applying the discount/markup percentage configured in the Administration section.
+![Accessing the Catalog report](assets/images/extract/media/image141.png)
 
-#### Creating a Report
+#### Available report types
 
-In the upper right of the page, we can click on the "New Report" button to start creating a report. Specifically, a modal will be displayed containing the list of available report types.
+**Missing SKU** – List of the provider SKUs that are not present in the Movincloud catalog price list, when there is one. As a consequence, the customer price for the missing SKUs is given by the discount/markup percentage configured in the Administration section
 
-![Creazione nuovo report](assets/images/extract/media/image142.png)
+#### Creating a report
 
-Once the report type is selected, click the "Configure" button to select the providers to include in the report. In the newly opened window, we find the "Provider" field which allows selecting one or more existing providers in the system. Subsequently, it is possible to select one or more subsystems to include in the report. If no providers are selected, no subsystem can be selected. Finally, there is a "tag" section to include only resources that have the entered tag.
+At the top right of the page the "New Report" button can be clicked to start the creation of a report; a modal is shown containing the list of the available report types.
 
-![Configurazione del report](assets/images/extract/media/image143.png)
+![Creating a new report](assets/images/extract/media/image142.png)
 
-At this point, the user can choose between two different actions:
+Once the report type has been selected, click on the "Configure" button to select the providers to include in the report. In the window that opens there is the "Date Range" field with the date range of the data to include, the "Provider" field that allows selecting one or more providers already present in the system, and then one or more subsystems to include in the report can be selected; if no providers are selected, no subsystem can be selected. Finally there is a "tag" section to include only the resources that carry the given tag
 
-- Create a static report that will be saved in the system.
-- Schedule a recurring report generation.
+![Report configuration](assets/images/extract/media/image143.png)
 
-To confirm the creation of a static report, verify that "One-Shot" has been selected for the "Report type" field and click the "Submit" button at the bottom.
+At this point the user can choose between two different actions:
 
-After a loading period, the newly generated report will be visible in the list.
+- Creating a static report that will be stored in the system.
+- Scheduling a report to be generated periodically.
 
-![Lista dei report effettuati](assets/images/extract/media/image144.png)
+To confirm the creation of a static report, check that "One-Shot" has been selected for the "Report type" field and click the "Submit" button below.
 
-##### Report Scheduling
+After a loading time the newly generated report can be seen in the list.
 
-If, on the other hand, you want to schedule automatic report execution, you will need to select "Recurring" for the "Report Type" field. In this case, the window will update to show additional parameters for configuring the periodic report.
+![List of the reports that have been run](assets/images/extract/media/image144.png)
 
-The parameters to be entered are:
+##### Scheduling the report
 
-- Period: allows selecting the frequency of report delivery (hourly, daily, ...).
-- "Receive only if not empty" if selected, the file will not be sent if it contains no information.
-- Report Language: allows selecting the language used in the report.
-- File format: allows selecting one or more file types to include in the email.
-- User E-mails: allows entering an email to which reports will be sent. After entering an email, it is necessary to press "Enter" on the keyboard to confirm its entry. Once pressed, the newly entered email will move to the bottom box, and the field will be cleared to allow the entry of a new email, if necessary.
+If instead the automatic execution of the reports is to be scheduled, "Recurring" must be selected for the "Report Type" field; in this case the window is updated to show the additional parameters for the configuration of the periodic report.
 
-![Parametri dei report schedulati](assets/images/extract/media/image145.png)
+The parameters to enter, grouped in the "Delivery Options" and "Scheduling Options" sections, are:
 
-Having configured all parameters, the "Submit" button will become clickable. Click it to confirm the entry, and after a loading period, the newly generated report will be visible in the list.
+- "Schedule Dates Mode": states how the data range of each execution is calculated, choosing between "Time Period" (a predefined period), "Last N days" (the last N days) and "Fixed Dates" (fixed dates).
+- "Data Period": the period of the data to include in the report, consistent with the chosen mode.
+- Period: allows composing the frequency at which the report is sent (hourly, daily, weekly, ...) with the dedicated editor; the times given are in UTC and the matching cron expression is shown below the editor.
+- "First schedule now": when selected, the first execution is run immediately.
+- "First Schedule Date" and "First Schedule Time": date and time of the first planned execution.
+- "Do not set end schedule date": when selected the schedule has no expiry; otherwise the end date and time must be given.
+- "Receive only if not empty": when selected the file is not sent if it contains no information.
+- "Report's language": allows selecting the language used in the report.
+- File format: allows selecting one or more file types to include in the mail.
+- User E-mails: allows entering a mail address the reports are sent to; after entering a mail it must be confirmed by pressing "Enter" on the keyboard; once pressed, the mail just entered moves to the box below and the field is cleared, so that another mail can be entered if needed.
 
-![Lista dei report effettuati](assets/images/extract/media/image144.png)
+![Parameters of the scheduled reports](assets/images/extract/media/image145.png)
 
-##### List of Scheduled Reports
+Once all the parameters have been configured, the "Submit" button becomes clickable; click it to confirm the creation and, after a loading time, the newly generated report can be seen in the list.
 
-To view the list of scheduled reports, select the "Scheduled" tab in the upper left of the reports page.
+![List of the reports that have been run](assets/images/extract/media/image144.png)
 
-![Lista dei report schedulati](assets/images/extract/media/image146.png)
+##### List of the scheduled reports
 
-On this page, you will find the list and related information of the scheduled reports present in the system. For each result, it is possible, by clicking the "Three dots" button on the right, to perform three operations:
+To see the list of the scheduled reports, select the "Scheduled" tab at the top left of the reports page
+.
 
-- View the last generated report.
-- Edit the schedule settings; it will not be possible to modify the selected providers or subsystems.
-- Delete the schedule to stop sending emails.
+![List of the scheduled reports](assets/images/extract/media/image146.png)
 
-![Modifica di una schedule](assets/images/extract/media/image147.png)
+This page contains the list and the related information of the scheduled reports present in the system; for each result, clicking the "Three dots" button on the right, four operations are possible:
 
-##### Using Reports
+- Viewing the last generated report.
+- Editing the settings of the schedule; the selected providers or subsystems cannot be changed.
+- Deleting the schedule to stop the e-mails from being sent.
+- Suspending or resuming the schedule ("Disable schedule" / "Enable schedule") without deleting it.
 
-Clicking on a row of a static report, or using the "Show report" button available for scheduled reports, will display the detail page of the selected report.
+![Editing a schedule](assets/images/extract/media/image147.png)
 
-In the summary of the Inventory report, there is a "Stats" section which contains the number of disks, interfaces, networks, and virtual machines belonging to the selected provider.
+##### Using the reports
 
-Below the "Stats" section, there are the filters used by the user to generate the report.
+Clicking on the row of a static report, or using the "Show report" button available for the scheduled ones, the detail page of the selected report can be seen.
 
-Below the filters, there is a summary table of resources belonging to the providers. On the right, there are two buttons: "PRINT" and "EXPORT".
+Below the title of the report the filters used to generate it and the date range of the data are shown.
 
-Clicking the "PRINT" button, a print preview modal appears. To print the report, click the "Print" button in the bottom right, at which point the printing of said report will begin.
+Further below there is the summary table of the results; if the report contains data, the "PRINT" and "EXPORT" buttons appear on the right.
 
-Clicking the "EXPORT" button, it is possible to export the report in ".csv", ".json", or ".pdf" format.
+Clicking on the "PRINT" button, a print preview modal appears. To print the report, click on the button at the bottom right, "Print": the printing then starts.
 
-To return to the "Results" tab, in the bottom right, click the "CLOSE" button or in the upper left, click the left-pointing arrow, next to the report title.
+Clicking on the "EXPORT" button, the report can be exported in ".csv", ".json" or ".pdf" format.
 
-![Dettagli dei report](assets/images/extract/media/image148.png)
+To go back to the report list, at the bottom right click on the "CLOSE" button, or at the top left click on the arrow pointing left, next to the title of the report.
+
+![Report details](assets/images/extract/media/image148.png)
